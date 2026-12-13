@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="deck-build" content="20261213-122951">
+<meta name="deck-build" content="20261213-124529">
 <title>115 學年度下學期 課後共學說明會｜美數學院</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,14 +182,16 @@
 .ma-21__grp--low{margin-top:calc(var(--d)*var(--u));}
 
 /* ---------- 22 設計師（2026-12-13 重新設計：上名片、下三圖一排） ---------- */
-.ma-22{justify-content:center;gap:calc(1.8*var(--u));}
+.ma-22{flex-direction:row;align-items:center;justify-content:space-between;gap:calc(1.8*var(--u));}
+.ma-22__left{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(1.6*var(--u));}
+.ma-22__award-img{height:calc(33*var(--u));width:auto;flex:none;}
 .ma-22__card{display:flex;flex-direction:column;gap:calc(.9*var(--u));padding:calc(1.5*var(--u)) calc(2.4*var(--u));border-radius:var(--radius-md);background:var(--ana-pale-2);border-left:calc(.6*var(--u)) solid var(--ana-green);}
-.ma-22__name{font-size:calc(3*var(--u));font-weight:700;color:var(--ana-ink);line-height:1.25;}
+.ma-22__name{font-size:calc(2.6*var(--u));font-weight:700;color:var(--ana-ink);line-height:1.25;}
 .ma-22__bar{color:var(--ana-green);font-weight:400;margin:0 .45em;}
 .ma-22__line{margin-top:calc(.4*var(--u));font-size:calc(2.2*var(--u));font-weight:500;color:var(--ana-ink);line-height:1.4;}
-.ma-22__ul{display:flex;flex-wrap:wrap;column-gap:calc(3.6*var(--u));row-gap:calc(.4*var(--u));font-size:calc(2.1*var(--u));color:var(--ana-ink);line-height:1.45;}
+.ma-22__ul{display:flex;flex-direction:column;flex-wrap:wrap;column-gap:calc(3.6*var(--u));row-gap:calc(.4*var(--u));font-size:calc(2.1*var(--u));color:var(--ana-ink);line-height:1.45;}
 .ma-22__award{font-weight:700;color:var(--ana-deep);background:linear-gradient(transparent 62%,var(--ana-pink-2) 62%);padding:0 .1em;}
-.ma-22__row{--H:21.4;display:flex;justify-content:space-between;gap:calc(1.2*var(--u));}
+.ma-22__row{--H:16.6;display:flex;justify-content:space-between;gap:calc(1.2*var(--u));}
 .ma-22__row > img{height:calc(var(--H)*var(--u));width:auto;}
 
 /* ---------- 30 設備（兩欄） ---------- */
@@ -650,6 +652,9 @@
 .ma-row > .ma-camph{height:calc(var(--h)*var(--u));width:auto;flex:none;border-radius:var(--radius-md);box-shadow:var(--shadow-elevated);}
 .ma-camph img{transition-timing-function:cubic-bezier(.25,.1,.25,1)!important;}
 .ma-camph::after{display:none;}   /* 慢鏡頭只推近、不壓暗四周 */
+/* 2026-12-13 老師：「慢動作鏡頭不要每張圖都有…每頁一張就好了，不然看的時候會有點暈」→ 每頁只有第一張（主照片）推近，其他照片靜止 */
+.ma-camph--still{overflow:hidden;}
+.ma-camph--still img{display:block;width:100%;height:100%;}
 /* ---- 26_mf.css ---- */
 /* 26_mf.css — 第 30 頁（互動教育大屏／Blueair）第二版。class 前綴 mf-，色彩只用 token。
    版面：兩列「設備清單」。DOM 讓兩個品名相鄰（原檔是同一段），用 grid-area 擺到各自的列。 */
@@ -680,6 +685,58 @@
 /* 清淨機三張產品圖：等高一排，總寬＝主圖寬；只用細框不加陰影，退成佐證 */
 .mf-30__thumbs{grid-area:v2;display:flex;gap:var(--gap);height:calc((var(--vis) - 2*var(--gap)) / (1000/700 + 1000/800 + 1000/1300));}
 .mf-30__thumbs img{display:block;height:100%;width:auto;border-radius:calc(.8*var(--u));box-shadow:0 0 0 1px color-mix(in srgb,var(--ana-ink) 10%,transparent);}
+/* ---- 27_s6.css ---- */
+/* 27_s6.css — 第 6 頁（新聞截圖：國內一則／國外一則）。class 前綴 s6-，色彩只用 token。
+   兩張截圖等高並排；圖框只設高、寬 auto → 框比例＝截圖比例，不裁切不變形。 */
+.s6-body{flex:1 1 auto;min-height:0;margin-top:calc(1.4*var(--u));display:flex;justify-content:center;align-items:center;gap:calc(5*var(--u));}
+.s6-item{flex:none;display:flex;flex-direction:column;align-items:flex-start;margin:0;}
+.s6-shot{display:block;flex:none;max-width:none;height:calc(31*var(--u));width:auto;
+  border-radius:var(--radius-md);box-shadow:0 0 0 1px color-mix(in srgb,var(--ana-ink) 8%,transparent),var(--shadow-elevated);}
+.s6-src{margin-top:calc(1.2*var(--u));padding-left:calc(1*var(--u));border-left:calc(.4*var(--u)) solid var(--ana-green);
+  font-size:calc(1.6*var(--u));font-weight:500;color:var(--mid-gray);line-height:1.3;letter-spacing:.02em;white-space:nowrap;}
+.s6-item--intl .s6-src{border-left-color:var(--ana-pink);}
+/* ---- 28_s15.css ---- */
+/* 28_s15.css — 第 15 頁「熱情與耐心」：OECD 學習羅盤 2030 重繪（inline SVG）。class 前綴 s15-，色彩只用 token。
+   SVG 座標＝投影片 u×10（viewBox 從 70,110 起），所以 font-size:20px＝2u。
+   frame 在投影片 x 7–93u、y 6–50.25u；圖放在 frame 內 top 5u（投影片 y 11–47.8u）。 */
+.s15-fig{position:absolute;left:0;top:calc(5*var(--u));width:calc(86*var(--u));height:calc(36.8*var(--u));}
+.s15-svg{display:block;width:100%;height:100%;overflow:visible;}
+.s15-cite{position:absolute;right:0;bottom:0;}
+
+.s15-svg .s15-t{font-family:'Noto Sans TC','PingFang TC',sans-serif;dominant-baseline:central;text-anchor:middle;}
+/* 左欄：能動性 */
+.s15-svg .s15-h{font-size:26px;font-weight:700;fill:var(--ana-deep);text-anchor:start;letter-spacing:.04em;}
+.s15-svg .s15-p{font-size:20px;font-weight:500;fill:var(--ana-ink);text-anchor:start;}
+.s15-rule{stroke:var(--ana-pale);stroke-width:2;}
+.s15-ppl--g{fill:var(--ana-pale);}
+.s15-ppl--p{fill:var(--ana-pink);}
+
+/* 中：羅盤 */
+.s15-bezel{fill:var(--ana-pale-2);stroke:var(--ana-green);stroke-width:7;}
+.s15-face{fill:#fff;}
+.s15-tick{stroke:var(--ana-pale);stroke-width:3;stroke-linecap:round;}
+.s15-needle{fill:var(--ana-pale);}
+.s15-petal--k{fill:var(--ana-pale);}
+.s15-petal--a{fill:var(--ana-pink);}
+.s15-hub{fill:#fff;stroke:var(--ana-green);stroke-width:4;}
+.s15-svg .s15-hub__t{font-size:20px;font-weight:700;fill:var(--ana-deep);}
+.s15-svg .s15-arm{font-size:22px;font-weight:700;fill:var(--ana-ink);}
+
+/* AAR 循環：綠色環形箭頭＋深綠徽章 */
+.s15-aar{fill:none;stroke:var(--ana-green);stroke-width:6;stroke-linecap:round;}
+.s15-arrow{fill:var(--ana-green);}
+.s15-badge{fill:var(--ana-deep);}
+.s15-svg .s15-badge__t{font-size:24px;font-weight:700;fill:#fff;letter-spacing:.06em;}
+
+/* 右：2030 福祉 */
+.s15-hill{fill:var(--ana-pale-2);}
+.s15-post{fill:var(--ana-pale);}
+.s15-sign{fill:#fff;stroke:var(--ana-green);stroke-width:6;}
+.s15-svg .s15-sign__num{font-family:'ANA Latin','Lato',sans-serif;font-size:34px;font-weight:700;fill:var(--ana-deep);letter-spacing:.04em;}
+.s15-svg .s15-sign__zh{font-size:36px;font-weight:700;fill:var(--ana-deep);letter-spacing:.1em;}
+.s15-svg .s15-gloss{font-size:20px;font-weight:500;fill:var(--ana-ink);}
+.s15-go{fill:none;stroke:var(--ana-green);stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round;}
+.s15-go__tip{fill:var(--ana-green);}
 </style>
 </head>
 <body>
@@ -722,7 +779,7 @@
         <div class="ma-03__txt">
           <div class="ma-03__p">
             <div class="ma-03__who">廖珮妤<span class="ma-03__role">執行長</span></div>
-            <ul class="ma-bul ma-03__ul"><li>臺師大教育學院亮點校友・微軟 MVP</li></ul>
+            <ul class="ma-bul ma-03__ul"><li>臺師大教育學院亮點校友・從微軟工作回到教育</li></ul>
           </div>
           <div class="ma-03__p">
             <div class="ma-03__who">賴以威<span class="ma-03__role">共同創辦人</span></div>
@@ -777,7 +834,7 @@
       <div class="ana-title">做為父母</div>
       <div class="ma-body ma-05">
         <img class="ma-ph" src="assets/s05_2_b6d3ca2574.jpg" alt="">
-        <p class="ma-05__quote">只希望他們能平安、快樂、<br>就算有一天我們不在他們身邊，<br>他們依然能從容地面對一切，<br>適應快速變化的世界，享受生活。</p>
+        <p class="ma-05__quote">希望他們能平安、快樂，<br>就算有一天我們不在他們身邊，<br>他們依然能從容地面對一切，<br>適應快速變化的世界，享受生活。</p>
       </div>
     </div>
     
@@ -787,9 +844,15 @@
     <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
     <div class="slide-frame">
       <div class="ana-title"><span class="ma-06__l1">該如何透過<span class="ma-hl">教育</span>，</span><span class="ma-06__l2">帶給孩子<span class="ma-hl">面對未來</span>的能力？</span></div>
-      <div class="ma-body ma-06">
-        <img class="ma-ph ma-06__a" src="assets/s06_2_b854a90e0b.jpg" alt="">
-        <img class="ma-ph ma-06__b" src="assets/s06_1_146a84ef8c.jpg" alt="">
+      <div class="s6-body">
+        <figure class="s6-item s6-item--tw">
+          <img class="s6-shot" src="assets/new/news_tw_udn_huang_3skills.png" alt="聯合新聞網：黃仁勳稱AI時代讀哪科不重要 但「這三個能力」不可或缺">
+          <figcaption class="s6-src">聯合新聞網｜2026-05-26</figcaption>
+        </figure>
+        <figure class="s6-item s6-item--intl">
+          <img class="s6-shot" src="assets/new/news_intl_cnn_children_study.png" alt="CNN：AI will eliminate many jobs. What should your children study now?">
+          <figcaption class="s6-src">CNN｜2026-11-20</figcaption>
+        </figure>
       </div>
     </div>
     
@@ -921,6 +984,83 @@
     <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
     <div class="slide-frame">
       <div class="ana-title">熱情與耐心</div>
+      <div class="s15-fig">
+<svg class="s15-svg" viewBox="70 110 860 368" role="img" aria-label="OECD 學習羅盤 2030 重繪：學生帶著羅盤，經過預期、行動、反思，走向 2030 福祉">
+<path class="s15-hill" d="M672 476A128 128 0 0 1 928 476Z"/>
+<rect class="s15-post" x="763" y="292" width="12" height="96" rx="4"/><rect class="s15-post" x="825" y="292" width="12" height="96" rx="4"/>
+<rect class="s15-sign" x="698" y="190" width="204" height="112" rx="16"/>
+<text class="s15-t s15-sign__num" x="800" y="225">2030</text><text class="s15-t s15-sign__zh" x="800" y="270">福祉</text>
+<text class="s15-t s15-gloss" x="800" y="438">個人與集體的福祉</text>
+<path class="s15-go" d="M640 262C662 246 676 244 690 246"/><path class="s15-go__tip" d="M694 246L680 238L681 254Z"/>
+<path class="s15-aar" d="M325.7 364.3A158 158 0 0 1 403.2 156.8"/>
+<path class="s15-aar" d="M526.6 152.5A158 158 0 0 1 618.5 354.0"/>
+<path class="s15-aar" d="M534.3 444.3A158 158 0 0 1 416.0 448.5"/>
+<path class="s15-arrow" d="M423.2 147.5L408.7 168.6L397.7 145.0Z"/>
+<path class="s15-arrow" d="M610.9 374.7L606.3 349.6L630.7 358.5Z"/>
+<path class="s15-arrow" d="M395.3 440.9L420.4 436.3L411.5 460.7Z"/>
+<circle class="s15-bezel" cx="470" cy="300" r="124"/>
+<circle class="s15-face" cx="470" cy="300" r="108"/>
+<line class="s15-tick" x1="566.6" y1="325.9" x2="574.3" y2="328.0"/>
+<line class="s15-tick" x1="556.6" y1="350.0" x2="563.5" y2="354.0"/>
+<line class="s15-tick" x1="540.7" y1="370.7" x2="546.4" y2="376.4"/>
+<line class="s15-tick" x1="520.0" y1="386.6" x2="524.0" y2="393.5"/>
+<line class="s15-tick" x1="495.9" y1="396.6" x2="498.0" y2="404.3"/>
+<line class="s15-tick" x1="444.1" y1="396.6" x2="442.0" y2="404.3"/>
+<line class="s15-tick" x1="420.0" y1="386.6" x2="416.0" y2="393.5"/>
+<line class="s15-tick" x1="399.3" y1="370.7" x2="393.6" y2="376.4"/>
+<line class="s15-tick" x1="383.4" y1="350.0" x2="376.5" y2="354.0"/>
+<line class="s15-tick" x1="373.4" y1="325.9" x2="365.7" y2="328.0"/>
+<line class="s15-tick" x1="373.4" y1="274.1" x2="365.7" y2="272.0"/>
+<line class="s15-tick" x1="383.4" y1="250.0" x2="376.5" y2="246.0"/>
+<line class="s15-tick" x1="399.3" y1="229.3" x2="393.6" y2="223.6"/>
+<line class="s15-tick" x1="420.0" y1="213.4" x2="416.0" y2="206.5"/>
+<line class="s15-tick" x1="444.1" y1="203.4" x2="442.0" y2="195.7"/>
+<line class="s15-tick" x1="495.9" y1="203.4" x2="498.0" y2="195.7"/>
+<line class="s15-tick" x1="520.0" y1="213.4" x2="524.0" y2="206.5"/>
+<line class="s15-tick" x1="540.7" y1="229.3" x2="546.4" y2="223.6"/>
+<line class="s15-tick" x1="556.6" y1="250.0" x2="563.5" y2="246.0"/>
+<line class="s15-tick" x1="566.6" y1="274.1" x2="574.3" y2="272.0"/>
+<path class="s15-needle" d="M525.2 355.2L478.5 291.5L461.5 308.5Z"/>
+<path class="s15-needle" d="M414.8 355.2L478.5 308.5L461.5 291.5Z"/>
+<path class="s15-needle" d="M414.8 244.8L461.5 308.5L478.5 291.5Z"/>
+<path class="s15-needle" d="M525.2 244.8L461.5 291.5L478.5 308.5Z"/>
+<rect class="s15-petal s15-petal--k" x="447" y="200" width="46" height="100" rx="23"/>
+<rect class="s15-petal s15-petal--k" x="447" y="300" width="46" height="100" rx="23"/>
+<rect class="s15-petal s15-petal--a" x="370" y="277" width="100" height="46" rx="23"/>
+<rect class="s15-petal s15-petal--a" x="470" y="277" width="100" height="46" rx="23"/>
+<circle class="s15-hub" cx="470" cy="300" r="33"/>
+<text class="s15-t s15-hub__t" x="470" y="301">素養</text>
+<text class="s15-t s15-arm" x="470" y="221">知</text><text class="s15-t s15-arm" x="470" y="246">識</text>
+<text class="s15-t s15-arm" x="470" y="354">技</text><text class="s15-t s15-arm" x="470" y="379">能</text>
+<text class="s15-t s15-arm" x="403" y="301">態度</text><text class="s15-t s15-arm" x="537" y="301">價值</text>
+<rect class="s15-badge" x="314.3" y="392.7" width="88" height="38" rx="19"/>
+<text class="s15-t s15-badge__t" x="358.3" y="412.7">預期</text>
+<rect class="s15-badge" x="426.0" y="123.0" width="88" height="38" rx="19"/>
+<text class="s15-t s15-badge__t" x="470.0" y="143.0">行動</text>
+<rect class="s15-badge" x="537.7" y="392.7" width="88" height="38" rx="19"/>
+<text class="s15-t s15-badge__t" x="581.7" y="412.7">反思</text>
+<text class="s15-t s15-h" x="70" y="132">學生能動性</text>
+<text class="s15-t s15-p" x="70" y="166">設定目標、反思、</text>
+<text class="s15-t s15-p" x="70" y="194">負責任地行動，帶來改變</text>
+<image href="assets/mascots/ANU_outfit-explorer.png" x="118" y="212" width="96" height="118.7"/>
+<line class="s15-rule" x1="70" y1="350" x2="292" y2="350"/>
+<text class="s15-t s15-h" x="70" y="382">合作能動性</text>
+<text class="s15-t s15-p" x="70" y="416">同儕、老師、家長、社區</text>
+<circle class="s15-ppl s15-ppl--g" cx="92" cy="443" r="9"/><rect class="s15-ppl s15-ppl--g" x="80" y="456" width="24" height="22" rx="10"/>
+<circle class="s15-ppl s15-ppl--p" cx="146" cy="443" r="9"/><rect class="s15-ppl s15-ppl--p" x="134" y="456" width="24" height="22" rx="10"/>
+<circle class="s15-ppl s15-ppl--g" cx="200" cy="443" r="9"/><rect class="s15-ppl s15-ppl--g" x="188" y="456" width="24" height="22" rx="10"/>
+<circle class="s15-ppl s15-ppl--p" cx="254" cy="443" r="9"/><rect class="s15-ppl s15-ppl--p" x="242" y="456" width="24" height="22" rx="10"/>
+</svg>
+      </div>
+      <div class="ana-cite s15-cite">資料來源：OECD Learning Compass 2030（2019），依原圖概念重繪</div>
+    </div>
+    
+</section>
+<!-- s15b_原圖版_隱藏.html -->
+<section class="slide" data-hidden data-src="s15b" data-frag="s15b_原圖版_隱藏">
+    <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
+    <div class="slide-frame">
+      <div class="ana-title">熱情與耐心</div>
       <img class="ma-ph ma-15__img" src="assets/s15_1_ec1e83a671.jpg" alt="">
     </div>
     
@@ -1045,18 +1185,20 @@
     <div class="slide-frame">
       <div class="ana-title">孩子友善的學習空間、合法立案消防安檢</div>
       <div class="ma-body ma-22">
-        <div class="ma-22__card">
+        <div class="ma-22__left">
+          <div class="ma-22__card">
           <div class="ma-22__id">
             <div class="ma-22__name">設計師<span class="ma-22__bar">|</span>長友大輔、詹明旎</div>
             <div class="ma-22__line">臺灣師範大學設計學系教授、米索設計總監</div>
           </div>
           <ul class="ma-bul ma-22__ul"><li>美國綠建築委員會LEED認證專業人士</li><li>榮獲 <b class="ma-22__award">國際 A'Design Award 銅獎</b></li></ul>
         </div>
-        <div class="ma-22__row">
-          <img class="ma-ph" src="assets/s22_3_c300af3c4a.jpg" alt="">
-          <img class="ma-ph" src="assets/s22_4_e37b424080.jpg" alt="">
-          <img class="ma-ph" src="assets/s22_2_0778e256a9.jpg" alt="">
+          <div class="ma-22__row">
+            <img class="ma-ph" src="assets/s22_3_c300af3c4a.jpg" alt="">
+            <img class="ma-ph" src="assets/s22_2_0778e256a9.jpg" alt="">
+          </div>
         </div>
+        <img class="ma-ph ma-22__award-img" src="assets/s22_4_e37b424080.jpg" alt="">
       </div>
     </div>
     
@@ -1069,8 +1211,8 @@
       <div class="ma-lead"><svg class="ma-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zM11.5 1L2 6v2h19V6l-9.5-5z"/></svg><span>挑高3米6、舒適、通透明亮、交通便利、大安森林公園活動優勢</span></div>
       <div class="ma-body ma-body--center">
         <div class="ma-row" style="--h:27.8">
-          <div class="cam ma-camph" data-cam="32,45,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:2000/981"><img src="assets/s23_2_7d8902deb9.jpg" alt=""></div>
-          <div class="cam ma-camph" data-cam="66,55,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1834/1835"><img src="assets/s23_3_16493ae863.jpg" alt=""></div>
+          <div class="cam ma-camph" data-cam="50,45,1.1" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:2000/981"><img src="assets/s23_2_7d8902deb9.jpg" alt=""></div>
+          <div class="ma-camph ma-camph--still" style="aspect-ratio:1834/1835"><img src="assets/s23_3_16493ae863.jpg" alt=""></div>
         </div>
       </div>
     </div>
@@ -1084,9 +1226,9 @@
       <div class="ma-lead"><ul class="ma-bul"><li>主要學員組成：金華、新生、東門國小</li></ul></div>
       <div class="ma-body ma-body--center">
         <div class="ma-row" style="--h:27.7">
-          <div class="cam ma-camph" data-cam="32,45,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:2000/2000"><img src="assets/s24_2_3d47c26fd8.jpg" alt=""></div>
-          <div class="cam ma-camph" data-cam="66,55,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1367/1367"><img src="assets/s24_3_d5b1cab67d.jpg" alt=""></div>
-          <div class="cam ma-camph" data-cam="45,38,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1719/1719"><img src="assets/s24_4_5484f2e0a9.jpg" alt=""></div>
+          <div class="cam ma-camph" data-cam="50,45,1.1" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:2000/2000"><img src="assets/s24_2_3d47c26fd8.jpg" alt=""></div>
+          <div class="ma-camph ma-camph--still" style="aspect-ratio:1367/1367"><img src="assets/s24_3_d5b1cab67d.jpg" alt=""></div>
+          <div class="ma-camph ma-camph--still" style="aspect-ratio:1719/1719"><img src="assets/s24_4_5484f2e0a9.jpg" alt=""></div>
         </div>
       </div>
     </div>
@@ -1100,8 +1242,8 @@
       <div class="ma-lead"><span>延續東門校裝潢風格，一樓大面落地窗，溫暖溫馨、寧靜獨立、臨近幸安國小</span></div>
       <div class="ma-body ma-body--center">
         <div class="ma-row" style="--h:30.1">
-          <div class="cam ma-camph" data-cam="32,45,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:2000/1256"><img src="assets/s25_2_cf966c3ff5.jpg" alt=""></div>
-          <div class="cam ma-camph" data-cam="66,55,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1863/1536"><img src="assets/s25_3_5d2f80c2d3.jpg" alt=""></div>
+          <div class="cam ma-camph" data-cam="50,45,1.1" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:2000/1256"><img src="assets/s25_2_cf966c3ff5.jpg" alt=""></div>
+          <div class="ma-camph ma-camph--still" style="aspect-ratio:1863/1536"><img src="assets/s25_3_5d2f80c2d3.jpg" alt=""></div>
         </div>
       </div>
     </div>
@@ -1115,9 +1257,9 @@
       <div class="ma-lead"><ul class="ma-bul"><li>主要學員組成：幸安國小、龍安國小</li></ul></div>
       <div class="ma-body ma-body--center">
         <div class="ma-row" style="--h:28.2">
-          <div class="cam ma-camph" data-cam="32,45,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1509/1536"><img src="assets/s26_2_2c54a02e95.jpg" alt=""></div>
-          <div class="cam ma-camph" data-cam="66,55,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1474/1501"><img src="assets/s26_3_edd0e27128.jpg" alt=""></div>
-          <div class="cam ma-camph" data-cam="45,38,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1509/1536"><img src="assets/s26_4_7b8a641c59.jpg" alt=""></div>
+          <div class="cam ma-camph" data-cam="50,45,1.1" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1509/1536"><img src="assets/s26_2_2c54a02e95.jpg" alt=""></div>
+          <div class="ma-camph ma-camph--still" style="aspect-ratio:1474/1501"><img src="assets/s26_3_edd0e27128.jpg" alt=""></div>
+          <div class="ma-camph ma-camph--still" style="aspect-ratio:1509/1536"><img src="assets/s26_4_7b8a641c59.jpg" alt=""></div>
         </div>
       </div>
     </div>
@@ -1131,9 +1273,9 @@
       <div class="ma-lead"><span>＊以下為青田校空間設計渲染圖，未來以實際教室規劃為主</span></div>
       <div class="ma-body ma-body--center">
         <div class="ma-row" style="--h:28.2">
-          <div class="cam ma-camph" data-cam="32,45,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1058/1077"><img src="assets/s27_2_0fd64a28c2.jpg" alt=""></div>
-          <div class="cam ma-camph" data-cam="66,55,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1072/1091"><img src="assets/s27_4_0458f1300d.jpg" alt=""></div>
-          <div class="cam ma-camph" data-cam="45,38,1.12" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1088/1108"><img src="assets/s27_3_e2731a9dd7.jpg" alt=""></div>
+          <div class="cam ma-camph" data-cam="50,45,1.1" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1058/1077"><img src="assets/s27_2_0fd64a28c2.jpg" alt=""></div>
+          <div class="ma-camph ma-camph--still" style="aspect-ratio:1072/1091"><img src="assets/s27_4_0458f1300d.jpg" alt=""></div>
+          <div class="ma-camph ma-camph--still" style="aspect-ratio:1088/1108"><img src="assets/s27_3_e2731a9dd7.jpg" alt=""></div>
         </div>
       </div>
     </div>
@@ -1855,7 +1997,14 @@
 </section>
 
 </div>
-<script id="deck-edits" type="application/json">{"deck": "115 學年度下學期 課後共學說明會｜美數學院", "rev": 1, "edits": {}}</script>
+<script id="deck-edits" type="application/json">{
+ "deck": "115 學年度下學期 課後共學說明會｜美數學院",
+ "saved": "2026-12-13T04:43:10.614Z",
+ "rev": 2,
+ "edits": {
+  "15:1": "資料來源：OECD Learning Compass 2030，依原圖概念重繪"
+ }
+}</script>
 <script src="presenter.js"></script>
 <script src="slide-audit.js"></script>
 </body>
