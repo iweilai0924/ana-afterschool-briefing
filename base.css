@@ -1,0 +1,697 @@
+/* ==========================================================================
+   base.css — 美數學院簡報範本（deck-kit_美數學院，自適應 adaptive 版；2026-12-13 由 deck-kit_數感實驗室 複製改品牌層）
+   --------------------------------------------------------------------------
+   美數學院＝數感實驗室的課後共學品牌（ART & NUMERACY ACADEMY）。品牌依據：
+     《美數學院_品牌識別手冊OL.ai》（頁碼以手冊頁尾 P.x 為準）、《ANU&ANA_美數學院角色應用視覺手冊_V1.ai》。
+   ‧ 色票（手冊 P.10）：綠 #87C83A（Pantone 376c）、粉 #FCCEC2（Pantone 699c）、深灰 #3C3C3C（K85）。
+     非手冊色（取自現行〈115-2 課後共學說明會〉簡報，只當底色、小字可讀性用）：淡綠 #DBEAB2、深綠 #5C862E；
+     由它們再調淡的 #EEF6DA（淡綠底 2）、#FEEBE5（淡粉底）、#F4F9EA（舞台外補色）也非手冊色。
+   ‧ 字型（手冊 P.12–13）：中文 Noto Sans CJK TC（Bold 標題1／Medium 標題2／Regular 內文）→ 網頁用 Noto Sans TC；
+     英文 Avenir Next（Demi Bold／Medium／Regular），「中英混排時英文字比中文稍大」→ Mac 用系統 Avenir Next 放大 6%，
+     Windows 沒有 Avenir Next → Lato（Google Fonts，現行簡報用的英文字）。字重最粗 700。
+   ‧ 頁框：白底、底部一條綠帶（.slide::after）、右上角橫式 logo（.brand-footer）。滿版頁加 .ana-full 拿掉綠帶。
+   ‧ logo 用 logo-symbol.html 的 <symbol id="ana-logo">（向量抽自手冊 P.5，未重畫）。
+     淨空（P.7）：四周 ≥ 圖形高度的一半；最小尺寸（P.9 螢幕）：橫式寬 ≥ 60px、純圖形／直式寬 ≥ 36px。
+     不可變形、旋轉、加框線／陰影、換色、改圖文比例（P.14）。
+   ‧ 章節頁／封面／結尾的裝飾（輔助圖形、ANA、ANU）由本檔用 brand/ 的圖畫出來，頁面不必放 <img>。
+   ‧ 其餘（16:9 舞台、安全框、規劃層、動畫、揭曉、編輯、隱藏頁、鏡頭感）沿用 deck-kit_數感實驗室，未改。
+   字級換算：「Nvw」＝「calc(N*var(--u))」；觀眾要讀的字 ≥ calc(2*var(--u))。
+   ⚠ 白底上的綠字（#87C83A）小於 2.4u 不好讀：小字用 --ana-ink 或 --ana-deep。
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Lato:wght@400;700&display=swap');
+
+/* 英文數字：Avenir Next（手冊 P.12–13），只套拉丁字母／數字／標點，放大 6%＝「英文比中文稍大」。
+   沒有 Avenir Next 的電腦（Windows）這組不成立 → 退到 Lato（網路字型）→ 再退系統字。 */
+@font-face{font-family:'ANA Latin';font-weight:300 400;src:local('Avenir Next Regular'),local('AvenirNext-Regular');size-adjust:106%;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF,U+2100-214F;}
+@font-face{font-family:'ANA Latin';font-weight:500;src:local('Avenir Next Medium'),local('AvenirNext-Medium');size-adjust:106%;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF,U+2100-214F;}
+@font-face{font-family:'ANA Latin';font-weight:600 900;src:local('Avenir Next Demi Bold'),local('AvenirNext-DemiBold');size-adjust:106%;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF,U+2100-214F;}
+
+:root{
+  /* ── 美數學院色票（頁面只用這些 token，不寫死色碼）── */
+  --ana-green:#87C83A;   /* 手冊 P.10 綠（Pantone 376c）：大標、色塊、裝飾 */
+  --ana-pink:#FCCEC2;    /* 手冊 P.10 粉（Pantone 699c）：色塊、裝飾 */
+  --ana-ink:#3C3C3C;     /* 手冊 P.10 深灰（K85）：內文 */
+  --ana-pale:#DBEAB2;    /* 非手冊色：淡綠（現行簡報母片底色）——章節頁、結尾底 */
+  --ana-pale-2:#EEF6DA;  /* 非手冊色：更淡的淡綠底（卡片、表格斑馬紋） */
+  --ana-pink-2:#FEEBE5;  /* 非手冊色：淡粉底 */
+  --ana-deep:#5C862E;    /* 非手冊色：深綠（現行簡報內頁）——白底上的綠色小字、強調字 */
+  --ana-font-latin:'ANA Latin','Lato','Noto Sans TC','PingFang TC',sans-serif;
+
+  /* ── 既有 kit token（版型、動畫、編輯工具共用；名字不變，值換成美數學院）── */
+  --green-primary:var(--ana-green); --green-dark:var(--ana-deep); --hi-yellow:var(--ana-pink);
+  --paper:#FFFFFF; --paper-tint:#FFFFFF; --paper-warm:var(--ana-pale-2); --ink:var(--ana-ink); --mid-gray:#666666; --label-gray:#7A7A7A;
+  --letterbox:#F4F9EA;
+  --alert:#BE2026; --alert-soft:#FBEAE9;   /* 語意色（非手冊色）：負面／警示，少量用 */
+  --vi-green:var(--ana-green); --vi-peach:var(--ana-pink); --vi-ink:var(--ana-ink); --vi-deep:var(--ana-deep);
+  --vi-yellow:var(--ana-pink); --vi-light-green:var(--ana-green); --vi-lime:var(--ana-pale);
+  --font-family:'ANA Latin','Lato','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+
+  /* 自適應單位：1cqw = 舞台寬的 1% */
+  --u: 1cqw;
+
+  /* 字級（全部 calc(N*var(--u))，禁用 vw）*/
+  --fs-cover-title:calc(5.2 * var(--u)); --fs-chapter-title:calc(5 * var(--u)); --fs-chapter-num:calc(22 * var(--u));
+  --fs-hero:calc(3.2 * var(--u)); --fs-card-title:calc(2.2 * var(--u)); --fs-kpi:calc(7.5 * var(--u)); --fs-sub:calc(1.45 * var(--u));
+  --fs-body:calc(1.55 * var(--u)); --fs-small:calc(1.15 * var(--u)); --fs-label:calc(1.05 * var(--u));
+  --fs-min:calc(0.9 * var(--u));            /* 絕對底線（僅頁碼/出處/規劃層等微標註可用）*/
+  --fs-content-min:calc(2 * var(--u));      /* 投影片正文最小字級：給觀眾讀的句子一律 ≥ 此 */
+
+  --lh-tight:1.3; --lh-normal:1.7; --lh-loose:1.95;
+  --gap-xs:calc(0.4 * var(--u)); --gap-sm:calc(0.8 * var(--u)); --gap-md:calc(1.5 * var(--u)); --gap-lg:calc(3 * var(--u)); --gap-xl:calc(5 * var(--u));
+  --radius-sm:calc(0.4 * var(--u)); --radius-md:calc(1.2 * var(--u));
+  --shadow-card:0 calc(0.3 * var(--u)) calc(1.5 * var(--u)) rgba(0,0,0,0.04); --shadow-elevated:0 calc(0.5 * var(--u)) calc(2 * var(--u)) rgba(0,0,0,0.08);
+  --slide-padding:calc(5 * var(--u)); --safe-x:calc(7 * var(--u)); --safe-y:calc(6 * var(--u));
+  --edge-x:calc(7 * var(--u)); --edge-bottom:calc(4.4 * var(--u));
+  /* logo 尺寸（橫式 #ana-logo 的寬高比 3.168，取自手冊向量）*/
+  --ana-logo-h:calc(2.8 * var(--u)); --ana-logo-ratio:3.168;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;font-family:var(--font-family);font-size:16px;color:var(--ink);background:var(--letterbox);-webkit-font-smoothing:antialiased;text-wrap:pretty;}
+
+/* ===== 底色延伸（bleed）：舞台外補底色「跟著當前頁」，純 :has() CSS（presenter.js 也會依該頁底色補）=====
+   白頁補白；章節頁、結尾頁（淡綠）補淡綠。選擇器限定 .deck 內的 active 頁（總覽模式的縮圖在 .deck 外）。 */
+body{background:#FFFFFF;transition:background .4s ease;}
+body:has(.deck .slide.active.ana-chapter),
+body:has(.deck .slide.active.ana-end){background:var(--ana-pale);}
+
+/* ===== 鎖定 16:9 舞台：永遠等比、置中 ===== */
+.deck{position:fixed;inset:0;margin:auto;width:min(100vw,177.7778vh);aspect-ratio:16/9;container-type:inline-size;background:var(--paper);overflow:hidden;}
+:where(html.bg-tint) .deck{background:var(--paper-tint);}
+.slide{position:absolute;inset:0;width:100%;height:100%;container-type:size;padding:var(--slide-padding);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease;overflow:hidden;}
+.slide:has(.slide-frame){padding:0;}
+.slide.active{opacity:1;pointer-events:auto;z-index:1;}
+
+/* ===== 內容安全框：把內容包進 .slide-frame，連 absolute 也跑不出去 ===== */
+.slide-frame{position:absolute;inset:var(--safe-y) var(--safe-x);display:flex;flex-direction:column;min-height:0;}
+.deck.safe-guides .slide-frame{outline:2px dashed rgba(220,38,38,0.55);}   /* 按 g 顯示安全線 */
+
+/* ===== 共用 chrome ===== */
+.page-label{position:absolute;top:calc(3 * var(--u));left:var(--edge-x);display:flex;align-items:center;gap:calc(0.9 * var(--u));font-size:calc(1.1 * var(--u));font-weight:700;color:var(--label-gray);letter-spacing:0.05em;z-index:5;}
+.page-label__num{display:inline-block;min-width:calc(2.2 * var(--u));text-align:center;padding:calc(0.15 * var(--u)) calc(0.55 * var(--u));background:var(--green-primary);color:var(--paper);border-radius:calc(0.3 * var(--u));}
+.page-label__bar{display:inline-block;width:calc(1.6 * var(--u));height:2px;background:var(--label-gray);}
+/* 右上角 logo（每頁放 <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>）
+   橫式 #ana-logo：高 2.8u、寬＝高×3.168（照向量比例，不可壓扁拉長）。
+   淨空（手冊 P.7）：四周 ≥ 圖形高度的一半（≈1.4u）→ 上 2.4u、右 3.2u、下到安全框 0.8u＋框內留白。
+   最小尺寸（手冊 P.9 螢幕）：橫式寬 ≥ 60px → 用 max() 保底，小視窗也不會小於規範。 */
+.brand-footer{position:absolute;top:calc(2.4 * var(--u));right:calc(3.2 * var(--u));bottom:auto;display:flex;align-items:center;z-index:5;}
+.brand-footer .brand-logo{display:block;height:max(18.94px, var(--ana-logo-h));width:max(60px, calc(var(--ana-logo-h) * var(--ana-logo-ratio)));color:var(--ana-ink);overflow:visible;}
+/* 深色底（照片滿版等）：手冊 P.11 深底時圖形維持彩色、字改白 → 在 svg 或頁面加 .logo-on-dark */
+.logo-on-dark, .logo-on-dark .brand-logo, .brand-logo.logo-on-dark{--ana-logo-k:#FFFFFF;}
+/* 單色版（手冊 P.6）：改用 <use href="#ana-logo-mono"/>，顏色＝CSS color（淺底用 --ana-ink，深底用白） */
+/* ===== 吉祥物（decks/assets/mascots/；目錄與使用原則見 mascots.html）=====
+   只用角色手冊上的官方造型與表情（ANU、ANA），不自創、不變形、不改色、不旋轉。一頁最多一隻、不擋內容。 */
+.mascot{position:absolute;z-index:4;pointer-events:none;height:calc(14 * var(--u));width:auto;}
+.mascot--sm{height:calc(9 * var(--u));} .mascot--lg{height:calc(22 * var(--u));}
+.mascot--br{right:calc(3 * var(--u));bottom:calc(5.2 * var(--u));}      /* 右下（頁尾 logo 上方） */
+.mascot--bl{left:calc(3 * var(--u));bottom:calc(3 * var(--u));}
+.mascot--tr{right:calc(3 * var(--u));top:calc(3 * var(--u));}
+.mascot--peek{bottom:calc(-3 * var(--u));right:calc(8 * var(--u));}      /* 從下緣探頭 */
+.mascot--inline{position:static;display:inline-block;vertical-align:middle;height:1.6em;}
+.slide.active .mascot{animation:nlPop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:.6s;}
+.hi{background-image:linear-gradient(180deg,transparent 12%,var(--hi-yellow) 12%,var(--hi-yellow) 88%,transparent 88%);padding:0 0.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+/* ===== 警示語意修飾 .alert（少量、克制；原則與落地對照見 template-spec §四）=====
+   掛在標準版型上換成紅語意，不另立紅版型。用既有 --alert / --alert-soft token。 */
+.probe-grid__card.alert, .probe-cards__card.alert{border-top-color:var(--alert);}
+.probe-grid__card.alert .probe-grid__label{color:var(--alert);}
+.probe-rows__row.alert{border-left-color:var(--alert);background:var(--alert-soft);}
+.probe-rows__row.alert .probe-rows__tag{background:var(--alert);}
+.alert-mark{color:var(--alert);font-weight:700;}                 /* 紅 ×(U+00D7)/●/！等警示標記 */
+.tbd{color:var(--alert);border:1px dashed var(--alert);border-radius:var(--radius-sm);padding:0 calc(0.4 * var(--u));font-weight:700;}  /* 待填佔位 */
+.nowrap,.no-orphan{white-space:nowrap;}
+.progress{position:fixed;bottom:calc(1.5 * var(--u));right:calc(2 * var(--u));font-family:var(--font-family);font-size:calc(0.8 * var(--u));color:rgba(0,0,0,0.3);z-index:100;pointer-events:none;}
+
+/* ==============================================================
+   規劃層（Plan Layer）— 把「規劃」與「成品」合併在單一檔
+   簡報模式（預設）：乾淨成品，規劃層隱藏、畫面不可捲。
+   規劃模式（按 P，html/body 加 .mode-plan）：投影片維持 16:9 置頂、不被遮，
+     規劃面板「往下展開」接在投影片下方，往下捲才看完。面板內：完整逐字原文
+     （＝該頁對應段落，也就是上台念的稿）＋小設計條。
+   ‧ 每頁一個 <aside class="plan-note">（永遠 display:none，當資料來源）；
+     presenter.js 把 active 頁的 plan-note 內容複製進 #plan-panel。
+   ============================================================== */
+.plan-note { display: none; }     /* 資料來源，永遠隱藏 */
+#plan-panel { display: none; }    /* 規劃面板，預設隱藏 */
+
+/* 規劃模式：開放捲動；舞台改 static 置頂、維持舞台寬（container 仍生效），面板接下方 */
+/* 注意：body 不染色 —— 上方投影片兩側留白維持該頁原本底色（bleed），只有下方面板是綠帶 */
+html.mode-plan, html.mode-plan body { height: auto; overflow-y: auto; }
+body.mode-plan .deck { position: static; margin: 0 auto; height: auto; aspect-ratio: auto; }
+body.mode-plan .slide { display: none; }
+body.mode-plan .slide.active {
+  display: flex; position: relative; inset: auto;
+  width: 100%; aspect-ratio: 16 / 9; height: auto;
+  opacity: 1; pointer-events: auto;
+}
+body.mode-plan #plan-panel {
+  display: block;
+  width: 100%; margin: 0; box-sizing: border-box;     /* 整條全寬綠帶（不再置中縮窄）*/
+  background: var(--green-dark); color: #fff;
+  padding: 2.2vw 7vw 4vw;
+  animation: plan-down 0.22s ease;
+}
+@keyframes plan-down { from { opacity: 0; transform: translateY(-1vw); } to { opacity: 1; transform: translateY(0); } }
+
+/* 面板內：完整逐字原文（主）＋ 小設計條。面板在舞台外，用 vw（無 container）。 */
+#plan-panel .plan-note__source {
+  border-left: 3px solid var(--hi-yellow);
+  padding: 0.4vw 0 0.4vw 1.2vw;
+  font-size: 1.15vw; line-height: 1.95;
+}
+#plan-panel .plan-note__source b {
+  display: block; color: var(--hi-yellow); font-weight: 700;
+  font-size: 0.85vw; letter-spacing: 0.12em; margin-bottom: 0.4vw;
+}
+#plan-panel .plan-note__meta {
+  font-size: 0.9vw; line-height: 1.8; color: rgba(255,255,255,0.82);
+  border-top: 1px solid rgba(255,255,255,0.18);
+  margin-top: 1.1vw; padding-top: 0.7vw;
+}
+#plan-panel .plan-note__meta b { color: var(--hi-yellow); font-weight: 700; }
+#plan-panel .plan-note__meta .stop { color: #ff9a9a; font-weight: 700; }
+
+/* 原文裡「被萃取成投影片重點」的句子：黃色底線 */
+.src-key {
+  text-decoration: underline;
+  text-decoration-color: var(--hi-yellow);
+  text-decoration-thickness: 0.22vw;
+  text-underline-offset: 0.28vw;
+  font-weight: 700;
+}
+
+/* 模式提示：右上角小藥丸（舞台外，用 vw）*/
+.mode-hint {
+  position: fixed; top: 1.6vw; right: 1.8vw;
+  font-size: 0.78vw; font-weight: 700;
+  color: var(--green-primary);
+  background: rgba(255,255,255,0.9);
+  padding: 0.35vw 0.95vw; border-radius: 100vw;
+  box-shadow: 0 0.2vw 0.8vw rgba(0,0,0,0.12);
+  font-family: var(--font-family);
+  z-index: 200; pointer-events: none; letter-spacing: 0.05em;
+}
+
+@media print{
+  @page{size:1920px 1080px;margin:0;}
+  html,body{width:1920px;height:auto;overflow:visible;background:#FFFFFF;}
+  .deck{position:static;width:1920px;height:auto;aspect-ratio:auto;margin:0;}
+  .slide{position:relative!important;inset:auto!important;width:1920px!important;height:1080px!important;opacity:1!important;pointer-events:auto!important;transition:none!important;page-break-after:always;break-after:page;overflow:hidden;}
+  .slide:last-child{page-break-after:auto;break-after:auto;}
+  .progress, .plan-note, #plan-panel, .mode-hint { display:none!important; }
+}
+
+/* ============================================================
+   通用進場動畫 v2（2026-08-15）
+   用法：在元素上加 class 即可，不必再逐頁寫 CSS。
+
+     .anim-bar     長條長出來（scaleX，效能好；條裡有文字時改用下面那個）
+     .anim-bar-w   長條長出來（width，條裡有文字時用，字不會被壓扁）
+     .anim-up      淡入＋往上浮（最泛用）
+     .anim-fade    單純淡入
+     .anim-pop     彈出放大（圓點、徽章）
+     .anim-drop    從上落下（年份卡、大數字）
+     .anim-slam    放大砸下（揭曉、結果）
+     .anim-left    從左滑入 ┐ 兩欄對比用
+     .anim-right   從右滑入 ┘
+     .anim-stamp   蓋章（帶旋轉的彈跳）
+     .anim-draw    SVG 線條畫出來（見下方說明）
+     .anim-stagger 加在「容器」上，子項自動依序浮上來（最多 8 個）
+
+   微調：style="--anim-delay:.4s"（延遲）、style="--anim-dur:.8s"（時長）
+
+   翻牌頁：包在 .rvz 裡的元素會自動改成「翻開（.is-open）才播」，
+           不用換 class，蓋著的時候不會偷跑。
+
+   SVG 畫線：元素要能取得路徑長度，寫成
+       <path class="anim-draw" style="--anim-draw-len:560" …/>
+       （560 ≈ 路徑長度；抓不準就寫大一點，動畫會從更遠處開始畫）
+
+   動畫只在 .slide.active（目前這一頁）觸發，翻回來會重播。
+   關閉：按 M，或系統開啟「減少動態效果」→ 自動關閉（見最下方）
+   ============================================================ */
+@keyframes nlGrowX{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@keyframes nlGrowW{from{width:0;}}
+@keyframes nlFadeUp{from{opacity:0;transform:translateY(calc(2*var(--u)));}to{opacity:1;transform:none;}}
+@keyframes nlFade{from{opacity:0;}to{opacity:1;}}
+@keyframes nlPop{from{opacity:0;transform:scale(.86);}to{opacity:1;transform:scale(1);}}
+@keyframes nlDrop{from{opacity:0;transform:translateY(calc(-2.6*var(--u)));}to{opacity:1;transform:none;}}
+@keyframes nlSlam{from{opacity:0;transform:scale(1.32);}to{opacity:1;transform:scale(1);}}
+@keyframes nlInL{from{opacity:0;transform:translateX(calc(-6*var(--u)));}to{opacity:1;transform:none;}}
+@keyframes nlInR{from{opacity:0;transform:translateX(calc(6*var(--u)));}to{opacity:1;transform:none;}}
+@keyframes nlStamp{from{opacity:0;transform:rotate(-6deg) scale(1.6);}to{opacity:1;transform:rotate(-6deg) scale(1);}}
+@keyframes nlDraw{from{stroke-dashoffset:var(--anim-draw-len,600);}to{stroke-dashoffset:0;}}
+
+.slide.active .anim-bar   {transform-origin:left center;animation:nlGrowX  var(--anim-dur,.75s) ease-out both var(--anim-delay,.15s);}
+.slide.active .anim-bar-w {animation:nlGrowW  var(--anim-dur,.6s)  ease-out both var(--anim-delay,.15s);}
+.slide.active .anim-up    {animation:nlFadeUp var(--anim-dur,.5s)  ease-out both var(--anim-delay,.1s);}
+.slide.active .anim-fade  {animation:nlFade   var(--anim-dur,.6s)  ease-out both var(--anim-delay,.1s);}
+.slide.active .anim-pop   {animation:nlPop    var(--anim-dur,.45s) ease-out both var(--anim-delay,.1s);}
+.slide.active .anim-drop  {animation:nlDrop   var(--anim-dur,.35s) ease-out both var(--anim-delay,.1s);}
+.slide.active .anim-slam  {animation:nlSlam   var(--anim-dur,.3s)  ease-out both var(--anim-delay,.1s);}
+.slide.active .anim-left  {animation:nlInL    var(--anim-dur,.5s)  ease-out both var(--anim-delay,0s);}
+.slide.active .anim-right {animation:nlInR    var(--anim-dur,.5s)  ease-out both var(--anim-delay,.15s);}
+.slide.active .anim-stamp {animation:nlStamp  var(--anim-dur,.45s) cubic-bezier(.34,1.56,.64,1) both var(--anim-delay,.1s);}
+.anim-draw{stroke-dasharray:var(--anim-draw-len,600);}
+.slide.active .anim-draw  {animation:nlDraw   var(--anim-dur,1s)   ease-in-out both var(--anim-delay,.2s);}
+
+.slide.active .anim-stagger > *{animation:nlFadeUp .5s ease-out both;}
+.slide.active .anim-stagger > *:nth-child(1){animation-delay:.10s;}
+.slide.active .anim-stagger > *:nth-child(2){animation-delay:.22s;}
+.slide.active .anim-stagger > *:nth-child(3){animation-delay:.34s;}
+.slide.active .anim-stagger > *:nth-child(4){animation-delay:.46s;}
+.slide.active .anim-stagger > *:nth-child(5){animation-delay:.58s;}
+.slide.active .anim-stagger > *:nth-child(6){animation-delay:.70s;}
+.slide.active .anim-stagger > *:nth-child(7){animation-delay:.82s;}
+.slide.active .anim-stagger > *:nth-child(8){animation-delay:.94s;}
+
+/* ═══ 互動元件：點擊揭曉 / 逐步點擊 / 選項按鈕 ═══════════════════════
+   用法與陷阱見 slide-system.md §四 Pattern 10。三個共同前提：
+   ① inline onclick 一定要 event.stopPropagation()，否則會被當成翻頁
+   ② 一律用 opacity 藏（不是 animation），按 M 關動畫後互動照樣能用
+   ③ 顏色沿用各簡報的 --paper-warm / --green-primary / --hi-yellow      */
+
+/* ① 點擊揭曉：一張蓋牌蓋住答案 */
+.rvz{position:relative;}
+.rvz__cover{position:absolute;inset:0;z-index:3;cursor:pointer;
+  background:var(--paper-warm);border-left:calc(0.5*var(--u)) solid var(--green-primary);
+  border-radius:var(--radius-md);box-shadow:var(--shadow-card);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:calc(0.8*var(--u));transition:opacity .45s ease, transform .45s ease;}
+.rvz__cover-t{font-size:calc(2.3*var(--u));font-weight:700;color:var(--green-dark);
+  text-align:center;line-height:1.45;padding:0 calc(2.4*var(--u));}
+.rvz__hint{font-size:calc(1.5*var(--u));font-weight:700;color:rgba(33,90,57,0.62);letter-spacing:0.1em;}
+.rvz__hint::before{content:"▶ ";}
+.rvz.is-open .rvz__cover{opacity:0;transform:scale(0.97);pointer-events:none;}
+
+/* ② 逐步點擊：點一下出現下一項（.stepitem 必須是容器最前面的連續子元素） */
+.stepclick{cursor:pointer;}
+.stepitem{opacity:0;transition:opacity .4s ease;}
+.stepclick.s1 .stepitem:nth-child(1),
+.stepclick.s2 .stepitem:nth-child(-n+2),
+.stepclick.s3 .stepitem:nth-child(-n+3),
+.stepclick.s4 .stepitem:nth-child(-n+4),
+.stepclick.s5 .stepitem:nth-child(-n+5),
+.stepclick.s6 .stepitem:nth-child(-n+6){opacity:1;}
+.stepclick__hint{font-size:calc(1.5*var(--u));font-weight:700;color:var(--hi-yellow);
+  letter-spacing:0.06em;margin-top:calc(1.2*var(--u));transition:opacity .3s ease;}
+.stepclick__hint::before{content:"▶ ";}
+.stepclick.is-done .stepclick__hint{opacity:0;}
+/* 點完最後一步才出現的結論句（掛在 section 上，容器外面也吃得到） */
+.stepdone{opacity:0;transition:opacity .45s ease;}
+.slide.is-stepdone .stepdone{opacity:1;}
+
+/* ③ 選項按鈕：舉手投票後點任一個揭曉；正確選項掛 data-ok */
+.optbtn{cursor:pointer;transition:background .3s ease,border-color .3s ease,opacity .3s ease,color .3s ease;}
+.is-ans .optbtn{cursor:default;}
+.is-ans .optbtn:not([data-ok]){opacity:0.3;}
+.is-ans .optbtn[data-ok]{background:var(--hi-yellow);border-color:var(--hi-yellow);color:var(--ink);}
+/* 用 visibility 佔位，揭曉時版面才不會跳 */
+.optans{visibility:hidden;opacity:0;transition:opacity .45s ease;}
+.is-ans .optans{visibility:visible;opacity:1;}
+
+/* 翻牌（.rvz）裡的內容：蓋著時不播，翻開（.is-open）的瞬間才播 */
+.slide.active .rvz:not(.is-open) [class*="anim-"],
+.slide.active .rvz:not(.is-open) .anim-stagger > *{animation:none!important;}
+
+/* 總開關：presenter.js 按 M 會在 <html> 加上 .no-motion（設定會被記住）
+   放在檔案最後，確保蓋得過所有動畫規則（含各簡報自己寫的） */
+html.no-motion *,
+html.no-motion *::before,
+html.no-motion *::after{
+  animation:none!important;
+  transition:none!important;
+}
+
+/* 系統層級「減少動態效果」→ 一律不播（無障礙預設） */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+}
+
+/* ── 2026-09-13 動畫補充：SVG 直條、表格逐列、SVG 縮放原點 ── */
+.anim-bar,.anim-pop,.anim-slam,.anim-stamp{transform-box:fill-box;}
+.anim-pop,.anim-slam{transform-origin:center;}
+.anim-bar-v{transform-box:fill-box;transform-origin:center bottom;}
+@keyframes nlGrowY{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+.slide.active .anim-bar-v{animation:nlGrowY var(--anim-dur,.7s) ease-out both var(--anim-delay,.15s);}
+.slide.active .anim-rows > tr{animation:nlFade .4s ease-out both;}
+.slide.active .anim-rows > tr:nth-child(1){animation-delay:.10s;} .slide.active .anim-rows > tr:nth-child(2){animation-delay:.18s;}
+.slide.active .anim-rows > tr:nth-child(3){animation-delay:.26s;} .slide.active .anim-rows > tr:nth-child(4){animation-delay:.34s;}
+.slide.active .anim-rows > tr:nth-child(5){animation-delay:.42s;} .slide.active .anim-rows > tr:nth-child(6){animation-delay:.50s;}
+.slide.active .anim-rows > tr:nth-child(7){animation-delay:.58s;} .slide.active .anim-rows > tr:nth-child(8){animation-delay:.66s;}
+.slide.active .anim-rows > tr:nth-child(9){animation-delay:.74s;} .slide.active .anim-rows > tr:nth-child(10){animation-delay:.82s;}
+.slide.active .anim-rows > tr:nth-child(11){animation-delay:.90s;} .slide.active .anim-rows > tr:nth-child(n+12){animation-delay:.98s;}
+html.no-motion .anim-rows > tr,html.no-motion .anim-bar-v{animation:none!important;}
+.anim-in-y{transform-box:fill-box;}
+@keyframes nlInY{from{opacity:0;transform:translateY(-45%);}to{opacity:1;transform:none;}}
+.slide.active .anim-in-y{animation:nlInY var(--anim-dur,.5s) ease-out both var(--anim-delay,.1s);}
+@keyframes nlDrawRev{from{stroke-dashoffset:calc(-1 * var(--anim-draw-len,600));}to{stroke-dashoffset:0;}}
+.anim-draw-rev{stroke-dasharray:var(--anim-draw-len,600);}
+.slide.active .anim-draw-rev{animation:nlDrawRev var(--anim-dur,1s) ease-in-out both var(--anim-delay,.2s);}
+html.no-motion .anim-in-y,html.no-motion .anim-draw-rev{animation:none!important;}
+/* ── 2026-09-13 升級：藥丸自動淡出＋編輯模式 ── */
+.mode-hint{transition:opacity .4s ease;}
+.mode-hint--hide{opacity:0;pointer-events:none;}
+.is-editable{outline:1px dashed rgba(55,156,57,.55);outline-offset:2px;cursor:text;border-radius:0.2vw;}
+.is-editable:hover{outline-color:rgba(55,156,57,.9);}
+.is-editable:focus{outline:2px solid #379C39;background:rgba(232,255,58,.28);}
+/* 按一下揭曉：藏著但佔位；列印全部顯示；編輯模式下淡淡顯示、可以改字 */
+.is-pending{visibility:hidden!important;}
+@media print{.is-pending{visibility:visible!important;}}
+html.edit-on .is-pending{visibility:visible!important;opacity:.45;}
+.progress .reveal-dot{display:inline-block;width:.55vw;height:.55vw;border-radius:50%;background:#E8FF3A;margin-left:.45vw;vertical-align:middle;box-shadow:0 0 0 .15vw rgba(0,0,0,.25);}
+/* 被清空的文字方塊（編輯器標 .is-cleared）不佔位；編輯模式下淡淡地留著可以點回來 */
+.is-cleared{display:none!important;}   /* !important：頁面自己的 display:flex／grid 規則不能把收起的方塊再打開 */
+html.edit-on .slide-frame .is-cleared{display:block!important;opacity:.35;min-height:1.4vw;}
+html.edit-on .slide-frame span.is-cleared{display:inline-block!important;}
+/* 一頁裡「可以吃掉多餘空間」的區塊（圖片、圖表）：清掉文字後它會自動變大 */
+.slide-frame > [data-fill],.slide-frame > .chart{flex:1 1 auto;min-height:0;}
+.is-editable-svg{cursor:text;text-decoration:underline;text-decoration-style:dashed;text-decoration-color:rgba(55,156,57,.7);text-underline-offset:0.15em;}
+.is-editable-svg:hover{text-decoration-style:solid;text-decoration-color:#379C39;}
+#svg-edit-box{font-family:inherit;font-weight:700;color:#0A0A0A;background:rgba(255,255,255,.96);border:2px solid #379C39;border-radius:0.3vw;padding:0 0.4vw;box-shadow:0 0.3vw 1vw rgba(0,0,0,.2);outline:none;}
+#edit-bar{position:fixed;left:50%;bottom:1.4vw;transform:translateX(-50%);display:none;align-items:center;gap:0.6vw;background:#5C862E;color:#fff;padding:0.5vw 0.9vw;border-radius:100vw;box-shadow:0 0.3vw 1vw rgba(0,0,0,.25);z-index:900;font-size:0.85vw;font-weight:700;white-space:nowrap;}
+html.edit-on #edit-bar{display:flex;}
+#edit-bar .edit-bar__l{color:#E8FF3A;letter-spacing:.12em;}
+#edit-bar .edit-bar__t{color:rgba(255,255,255,.75);font-weight:500;margin-right:0.3vw;}
+#edit-bar button{font:inherit;font-size:0.8vw;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:100vw;padding:0.25vw 0.8vw;cursor:pointer;}
+#edit-bar button:hover{background:rgba(255,255,255,.28);}
+@media print{#edit-bar{display:none!important;}}
+#edit-bar .edit-bar__s{color:#E8FF3A;font-weight:700;min-width:5vw;}
+#edit-bar .edit-bar__s.is-bad{color:#FFB4A6;}
+
+/* ── 2026-09-14 補回階段：字刪少／卡片變少時把剩下的放大（presenter reflow 標 data-tier／data-n） ── */
+/* 機制：presenter.js 的 reflow() 只「量」——
+     ‧ 每個 [data-grow] 元素依可見字數標 data-tier="s"（≤45 字）／"m"（≤100）／"l"（更多）
+     ‧ 每個 grid／flex 容器（原本 ≥2 子項）標 data-n="可見子項數"（被清掉的子項仍在 DOM，只是 .is-cleared）
+   這裡只「放大」：字少了 → 字級／行距／內距放大；卡片少了 → 剩下的卡片放大。不改版型骨架、不動 .slide。
+   寫法（有「卡片列」的版型分三段，兩種補回同時發生時取較大者）：
+     ① 字少（tier）：
+        ‧ 標題類（卡片標題／名稱／大數字標籤／步驟標題）跟「整列」走——同列每張都 ≤m 才放到 m、都 s 才放到 s，
+          在容器上設 --rb-t-*；這樣同一列的標題永遠一樣大（被清空的卡片字數 0＝s，不會擋）
+        ‧ 內文類（卡片內文／spec／說明）跟「自己這張」走——在 data-grow 元素上設 --rb-t-*，順手調 line-height
+        ‧ 清單型（rows／kpi／flow captions）整列一起走，且可見列 ≤4 才放大（列多時不擠）
+     ② 卡片少（n）  ：在容器上設 --rb-n-*，順手調 gap／padding／單卡寬度；
+                       「原本幾張」用 :has(> :nth-child(k)) 看 DOM 子項數（含 .is-cleared），所以 4→3、3→2、→1 分得開
+     ③ 套用          ：font-size:max(正典值, var(--rb-t-*,0px), var(--rb-n-*,0px)) —— 只會比原本大，且不超過該頁標題字級
+     只有單一文字區的版型（hero、spotlight、split、flow）直接寫字級，不用變數。
+   數值：s 級約 1.3–1.5×、m 級約 1.15×；一律 calc(N*var(--u))；沒掛 data-grow、沒被刪過的頁完全不受影響。
+   不做：cover、chapter、breather、photo-cover、video-poster、thanks（純圖／章節／一句話頁）。
+   ⚠ 若 deck 自己把某版型的正典字級改大了，這裡的階段值也要跟著抬，否則階段值可能反而比 deck 的小。 */
+
+/* ▸ grid（probe-grid）：data-grow 掛 .probe-grid__card；標題整列走、內文各自走；卡片少：4→3、3→2、→1 */
+.probe-grid__grid:where(:has(> [data-tier]):not(:has(> [data-tier="l"]))){--rb-t-title:calc(2.4*var(--u));}
+.probe-grid__grid:where(:has(> [data-tier]):not(:has(> [data-tier="l"],> [data-tier="m"]))){--rb-t-title:calc(2.6*var(--u));}
+.probe-grid__card[data-tier="m"]{--rb-t-body:calc(1.35*var(--u));}
+.probe-grid__card[data-tier="m"] .probe-grid__body{line-height:1.75;}
+.probe-grid__card[data-tier="s"]{--rb-t-body:calc(1.8*var(--u));}
+.probe-grid__card[data-tier="s"] .probe-grid__body{line-height:1.7;}
+.probe-grid__grid[data-n="3"]:has(> :nth-child(4)){--rb-n-title:calc(2.4*var(--u));--rb-n-body:calc(1.35*var(--u));column-gap:calc(4*var(--u));}
+.probe-grid__grid[data-n="2"]:has(> :nth-child(3)){--rb-n-title:calc(2.8*var(--u));--rb-n-body:calc(1.8*var(--u));column-gap:calc(5*var(--u));}
+.probe-grid__grid[data-n="1"]{--rb-n-title:calc(3*var(--u));--rb-n-body:calc(2.2*var(--u));}
+.probe-grid__grid[data-n="1"] > .probe-grid__card{justify-self:center;width:min(100%,calc(64*var(--u)));}
+.probe-grid__grid:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4)),:has(> [data-tier]):not(:has(> [data-tier="l"]))) .probe-grid__title{font-size:max(var(--fs-card-title),var(--rb-t-title,0px),var(--rb-n-title,0px));}
+.probe-grid__grid:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4))) .probe-grid__body,
+.probe-grid__card:is([data-tier="s"],[data-tier="m"]) .probe-grid__body{font-size:max(var(--fs-small),var(--rb-t-body,0px),var(--rb-n-body,0px));}
+
+/* ▸ cards（probe-cards）：data-grow 掛 .probe-cards__info；名稱＋標籤整列走、spec 各自走；卡片少：4→3、3→2、→1（2 張是正典，不算「變少」） */
+.probe-cards__cards:where(:has([data-tier]):not(:has([data-tier="l"]))){--rb-t-name:calc(2.4*var(--u));--rb-t-tag:calc(1.3*var(--u));}
+.probe-cards__cards:where(:has([data-tier]):not(:has([data-tier="l"],[data-tier="m"]))){--rb-t-name:calc(2.6*var(--u));--rb-t-tag:calc(1.45*var(--u));}
+.probe-cards__info[data-tier="m"]{--rb-t-spec:calc(1.35*var(--u));}
+.probe-cards__info[data-tier="s"]{--rb-t-spec:calc(1.6*var(--u));gap:calc(0.9*var(--u));}
+.probe-cards__info:is([data-tier="s"],[data-tier="m"]) .spec{line-height:1.6;}
+.probe-cards__cards[data-n="3"]:has(> :nth-child(4)){--rb-n-name:calc(2.4*var(--u));--rb-n-tag:calc(1.3*var(--u));--rb-n-spec:calc(1.3*var(--u));}
+.probe-cards__cards[data-n="2"]:has(> :nth-child(3)){--rb-n-name:calc(2.6*var(--u));--rb-n-tag:calc(1.45*var(--u));--rb-n-spec:calc(1.5*var(--u));gap:calc(4*var(--u));}
+.probe-cards__cards[data-n="2"]:has(> :nth-child(3)) .probe-cards__info{padding:calc(1.6*var(--u)) calc(2*var(--u)) calc(2*var(--u));}
+.probe-cards__cards[data-n="1"]{--rb-n-name:calc(2.9*var(--u));--rb-n-tag:calc(1.6*var(--u));--rb-n-spec:calc(1.7*var(--u));}
+.probe-cards__cards[data-n="1"] > .probe-cards__card{justify-self:center;width:min(100%,calc(60*var(--u)));}
+.probe-cards__cards[data-n="1"] .probe-cards__info{padding:calc(2*var(--u)) calc(2.4*var(--u)) calc(2.4*var(--u));}
+.probe-cards__cards:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4)),:has([data-tier]):not(:has([data-tier="l"]))) .probe-cards__name{font-size:max(var(--fs-card-title),var(--rb-t-name,0px),var(--rb-n-name,0px));}
+.probe-cards__cards:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4)),:has([data-tier]):not(:has([data-tier="l"]))) .probe-cards__tag{font-size:max(calc(1.2*var(--u)),var(--rb-t-tag,0px),var(--rb-n-tag,0px));}
+.probe-cards__cards:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4))) .probe-cards__info .spec,
+.probe-cards__info:is([data-tier="s"],[data-tier="m"]) .spec{font-size:max(var(--fs-small),var(--rb-t-spec,0px),var(--rb-n-spec,0px));}
+
+/* ▸ spotlight（probe-spotlight）：data-grow 掛 .probe-spotlight__side；階段 tier m／s（單一主角，沒有卡片列） */
+.probe-spotlight__side[data-tier="m"] .probe-spotlight__name{font-size:calc(2.4*var(--u));}
+.probe-spotlight__side[data-tier="m"] .probe-spotlight__tag{font-size:calc(1.45*var(--u));}
+.probe-spotlight__side[data-tier="m"] .spec{font-size:calc(1.35*var(--u));line-height:1.6;}
+.probe-spotlight__side[data-tier="s"] .probe-spotlight__name{font-size:calc(2.7*var(--u));}
+.probe-spotlight__side[data-tier="s"] .probe-spotlight__tag{font-size:calc(1.6*var(--u));}
+.probe-spotlight__side[data-tier="s"] .spec{font-size:calc(1.6*var(--u));line-height:1.6;gap:calc(0.5*var(--u)) calc(1*var(--u));}
+
+/* ▸ rows（probe-rows）：data-grow 掛 .probe-rows__row；整列一起走（可見列 ≤4 才放大）；列少：4→3、3→2、→1；
+   一列的左或右被清空時，中間箭頭一起收 */
+.probe-rows:where(:has(> [data-tier]):not(:has(> [data-tier="l"])):not(:has(> .probe-rows__row:not(.is-cleared) ~ .probe-rows__row:not(.is-cleared) ~ .probe-rows__row:not(.is-cleared) ~ .probe-rows__row:not(.is-cleared) ~ .probe-rows__row:not(.is-cleared)))){--rb-t-item:calc(1.7*var(--u));--rb-t-to:calc(1.35*var(--u));}
+.probe-rows:where(:has(> [data-tier]):not(:has(> [data-tier="l"],> [data-tier="m"])):not(:has(> .probe-rows__row:not(.is-cleared) ~ .probe-rows__row:not(.is-cleared) ~ .probe-rows__row:not(.is-cleared) ~ .probe-rows__row:not(.is-cleared) ~ .probe-rows__row:not(.is-cleared)))){--rb-t-item:calc(1.9*var(--u));--rb-t-to:calc(1.5*var(--u));--rb-t-arrow:calc(1.9*var(--u));}
+.probe-rows[data-n="3"]:has(> :nth-child(4)){--rb-n-item:calc(1.7*var(--u));--rb-n-to:calc(1.35*var(--u));gap:calc(1.2*var(--u));}
+.probe-rows[data-n="3"]:has(> :nth-child(4)) > .probe-rows__row{padding:calc(1.1*var(--u)) calc(1.6*var(--u));}
+.probe-rows[data-n="2"]:has(> :nth-child(3)){--rb-n-item:calc(2*var(--u));--rb-n-to:calc(1.6*var(--u));--rb-n-arrow:calc(2*var(--u));--rb-n-tag:calc(1.15*var(--u));gap:calc(1.6*var(--u));}
+.probe-rows[data-n="2"]:has(> :nth-child(3)) > .probe-rows__row{padding:calc(1.4*var(--u)) calc(1.8*var(--u));}
+.probe-rows[data-n="1"]{--rb-n-item:calc(2.4*var(--u));--rb-n-to:calc(1.9*var(--u));--rb-n-arrow:calc(2.4*var(--u));--rb-n-tag:calc(1.3*var(--u));}
+.probe-rows[data-n="1"] > .probe-rows__row{padding:calc(1.8*var(--u)) calc(2.2*var(--u));}
+.probe-rows:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4)),:has(> [data-tier]):not(:has(> [data-tier="l"]))) .probe-rows__item{font-size:max(calc(1.5*var(--u)),var(--rb-t-item,0px),var(--rb-n-item,0px));}
+.probe-rows:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4)),:has(> [data-tier]):not(:has(> [data-tier="l"]))) .probe-rows__to{font-size:max(var(--fs-small),var(--rb-t-to,0px),var(--rb-n-to,0px));}
+.probe-rows:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4)),:has(> [data-tier]):not(:has(> [data-tier="l"]))) .probe-rows__arrow{font-size:max(calc(1.6*var(--u)),var(--rb-t-arrow,0px),var(--rb-n-arrow,0px));}
+.probe-rows:is([data-n="1"],[data-n="2"]:has(> :nth-child(3))) .probe-rows__tag{font-size:max(calc(1*var(--u)),var(--rb-n-tag,0px));}
+.probe-rows__row:has(> .probe-rows__item.is-cleared, > .probe-rows__to.is-cleared) > .probe-rows__arrow{display:none;}
+
+/* ▸ split（probe-split）：data-grow 掛 .probe-split__body；階段 tier m／s（字少 → 字放大、圖欄加寬）；文字欄整個清空 → 只剩圖，gap 收掉 */
+.probe-split__body[data-tier="m"] .probe-split__desc{font-size:calc(1.8*var(--u));line-height:1.85;}
+.probe-split__body[data-tier="m"] .probe-split__list li{font-size:calc(1.35*var(--u));line-height:1.85;}
+.probe-split__body[data-tier="m"] .probe-split__list-label{font-size:calc(1.15*var(--u));}
+.probe-split__body[data-tier="s"] .probe-split__desc{font-size:calc(2.4*var(--u));line-height:1.7;}
+.probe-split__body[data-tier="s"] .probe-split__list li{font-size:calc(1.7*var(--u));line-height:1.8;padding-left:calc(2*var(--u));}
+.probe-split__body[data-tier="s"] .probe-split__list li::before{top:calc(1.1*var(--u));width:calc(0.85*var(--u));height:calc(0.85*var(--u));}
+.probe-split__body[data-tier="s"] .probe-split__list-label{font-size:calc(1.25*var(--u));margin:calc(2.4*var(--u)) 0 calc(1*var(--u));}
+.probe-split__grid:has(> .probe-split__body[data-tier="s"]){grid-template-columns:1fr 1.3fr;}
+.probe-split__grid[data-n="1"]{gap:0;}
+
+/* ▸ kpi（probe-kpi）：data-grow 掛 .probe-kpi__text；說明整列一起走（可見條 ≤4 才放大）；條少：4→3、3→2、→1（大數字只跟「幾條」走） */
+.probe-kpi__bars:where(:has([data-tier]):not(:has([data-tier="l"])):not(:has(> .probe-kpi__bar:not(.is-cleared) ~ .probe-kpi__bar:not(.is-cleared) ~ .probe-kpi__bar:not(.is-cleared) ~ .probe-kpi__bar:not(.is-cleared) ~ .probe-kpi__bar:not(.is-cleared)))){--rb-t-text:calc(1.8*var(--u));}
+.probe-kpi__bars:where(:has([data-tier]):not(:has([data-tier="l"],[data-tier="m"])):not(:has(> .probe-kpi__bar:not(.is-cleared) ~ .probe-kpi__bar:not(.is-cleared) ~ .probe-kpi__bar:not(.is-cleared) ~ .probe-kpi__bar:not(.is-cleared) ~ .probe-kpi__bar:not(.is-cleared)))){--rb-t-text:calc(2.1*var(--u));}
+.probe-kpi__bars:where(:has([data-tier]):not(:has([data-tier="l"],[data-tier="m"]))) .probe-kpi__text{line-height:1.5;}
+.probe-kpi__bars[data-n="3"]:has(> :nth-child(4)){--rb-n-num:calc(5.6*var(--u));--rb-n-text:calc(1.75*var(--u));gap:calc(3*var(--u));}
+.probe-kpi__bars[data-n="2"]:has(> :nth-child(3)){--rb-n-num:calc(6.5*var(--u));--rb-n-text:calc(2*var(--u));gap:calc(4*var(--u));}
+.probe-kpi__bars[data-n="2"]:has(> :nth-child(3)) .probe-kpi__num{min-width:calc(20*var(--u));}
+.probe-kpi__bars[data-n="1"]{--rb-n-num:calc(8*var(--u));--rb-n-text:calc(2.4*var(--u));}
+.probe-kpi__bars[data-n="1"] .probe-kpi__num{min-width:calc(24*var(--u));}
+.probe-kpi__bars:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4))) .probe-kpi__num{font-size:max(calc(5*var(--u)),var(--rb-n-num,0px));}
+.probe-kpi__bars:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4)),:has([data-tier]):not(:has([data-tier="l"]))) .probe-kpi__text{font-size:max(var(--fs-body),var(--rb-t-text,0px),var(--rb-n-text,0px));}
+
+/* ▸ stats（probe-stats）：data-grow 掛 .probe-stats__item；標籤整列走、說明各自走；個數少：4→3、3→2、→1（大數字只跟「幾個」走） */
+.probe-stats__row:where(:has(> [data-tier]):not(:has(> [data-tier="l"]))){--rb-t-label:calc(2.4*var(--u));}
+.probe-stats__row:where(:has(> [data-tier]):not(:has(> [data-tier="l"],> [data-tier="m"]))){--rb-t-label:calc(2.6*var(--u));}
+.probe-stats__item[data-tier="m"]{--rb-t-desc:calc(1.35*var(--u));}
+.probe-stats__item[data-tier="s"]{--rb-t-desc:calc(1.6*var(--u));}
+.probe-stats__row[data-n="3"]:has(> :nth-child(4)){--rb-n-num:calc(8.5*var(--u));--rb-n-unit:calc(2.3*var(--u));}
+.probe-stats__row[data-n="2"]:has(> :nth-child(3)){--rb-n-num:calc(9.5*var(--u));--rb-n-unit:calc(2.5*var(--u));--rb-n-label:calc(2.6*var(--u));--rb-n-desc:calc(1.5*var(--u));column-gap:calc(6*var(--u));}
+.probe-stats__row[data-n="1"]{--rb-n-num:calc(11*var(--u));--rb-n-unit:calc(2.9*var(--u));--rb-n-label:calc(3*var(--u));--rb-n-desc:calc(1.8*var(--u));}
+.probe-stats__row:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4))) .probe-stats__num{font-size:max(var(--fs-kpi),var(--rb-n-num,0px));}
+.probe-stats__row:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4))) .probe-stats__num .unit{font-size:max(calc(2*var(--u)),var(--rb-n-unit,0px));}
+.probe-stats__row:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4)),:has(> [data-tier]):not(:has(> [data-tier="l"]))) .probe-stats__label{font-size:max(var(--fs-card-title),var(--rb-t-label,0px),var(--rb-n-label,0px));}
+.probe-stats__row:is([data-n="1"],[data-n="2"]:has(> :nth-child(3)),[data-n="3"]:has(> :nth-child(4))) .probe-stats__desc,
+.probe-stats__item:is([data-tier="s"],[data-tier="m"]) .probe-stats__desc{font-size:max(var(--fs-small),var(--rb-t-desc,0px),var(--rb-n-desc,0px));}
+
+/* ▸ steps（probe-steps）：data-grow 掛 .probe-steps__node；標題整列走、說明各自走；節點少：剩 3（原 ≥4）、剩 2（原 ≥3）、剩 1；
+   容器子項含箭頭，所以「剩幾個節點」用可見節點的兄弟鏈數（不看 data-n 的值，只借 [data-n] 抬 specificity）；
+   節點被清空時相鄰的箭頭一起收，兩個可見節點之間永遠只留一支箭頭 */
+.probe-steps:where(:has(> [data-tier]):not(:has(> [data-tier="l"]))){--rb-t-title:calc(2.4*var(--u));}
+.probe-steps:where(:has(> [data-tier]):not(:has(> [data-tier="l"],> [data-tier="m"]))){--rb-t-title:calc(2.6*var(--u));}
+.probe-steps__node[data-tier="m"]{--rb-t-desc:calc(1.35*var(--u));}
+.probe-steps__node[data-tier="s"]{--rb-t-desc:calc(1.6*var(--u));gap:calc(0.7*var(--u));}
+.probe-steps__node[data-tier="s"] .probe-steps__desc{line-height:1.6;}
+.probe-steps[data-n]:where(:has(> :nth-child(7)):not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared)))){--rb-n-title:calc(2.5*var(--u));--rb-n-desc:calc(1.4*var(--u));gap:calc(1.5*var(--u));}
+.probe-steps[data-n]:where(:has(> :nth-child(7)):not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared)))) > .probe-steps__node{padding:calc(1.8*var(--u)) calc(1.8*var(--u)) calc(2*var(--u));}
+.probe-steps[data-n]:where(:has(> :nth-child(5)):not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared)))){--rb-n-title:calc(2.8*var(--u));--rb-n-desc:calc(1.7*var(--u));--rb-n-arrow:calc(3*var(--u));gap:calc(2*var(--u));}
+.probe-steps[data-n]:where(:has(> :nth-child(5)):not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared)))) > .probe-steps__node{padding:calc(2.2*var(--u)) calc(2.4*var(--u)) calc(2.4*var(--u));}
+.probe-steps[data-n]:where(:not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared)))){--rb-n-title:calc(3*var(--u));--rb-n-desc:calc(2*var(--u));}
+.probe-steps[data-n]:where(:not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared)))) > .probe-steps__node{flex:0 1 calc(56*var(--u));padding:calc(2.4*var(--u)) calc(2.8*var(--u)) calc(2.6*var(--u));}
+.probe-steps[data-n]:where(:has(> :nth-child(7)):not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared))),:has(> :nth-child(5)):not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared))),:not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared))),:has(> [data-tier]):not(:has(> [data-tier="l"]))) .probe-steps__title{font-size:max(var(--fs-card-title),var(--rb-t-title,0px),var(--rb-n-title,0px));}
+.probe-steps[data-n]:where(:has(> :nth-child(7)):not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared))),:has(> :nth-child(5)):not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared))),:not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared)))) .probe-steps__desc,
+.probe-steps__node:is([data-tier="s"],[data-tier="m"]) .probe-steps__desc{font-size:max(var(--fs-small),var(--rb-t-desc,0px),var(--rb-n-desc,0px));}
+.probe-steps[data-n]:where(:has(> :nth-child(5)):not(:has(> .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared) ~ .probe-steps__node:not(.is-cleared)))) > .probe-steps__arrow{font-size:max(calc(2.4*var(--u)),var(--rb-n-arrow,0px));}
+.probe-steps__node.is-cleared + .probe-steps__arrow,
+.probe-steps__arrow:not(:has(~ .probe-steps__node:not(.is-cleared))){display:none;}
+
+/* ▸ flow（probe-flow-page）：data-grow 掛 .probe-flow__caption；三段說明整列一起走（tier m／s）。三個節點固定在 SVG 圖上，不做「卡片少」的階段 */
+.probe-flow__captions:where(:has(> [data-tier]):not(:has(> [data-tier="l"]))) .probe-flow__caption-title{font-size:calc(1.35*var(--u));}
+.probe-flow__captions:where(:has(> [data-tier]):not(:has(> [data-tier="l"]))) .probe-flow__caption-desc{font-size:calc(1.15*var(--u));}
+.probe-flow__captions:where(:has(> [data-tier]):not(:has(> [data-tier="l"],> [data-tier="m"]))) .probe-flow__caption-title{font-size:calc(1.5*var(--u));}
+.probe-flow__captions:where(:has(> [data-tier]):not(:has(> [data-tier="l"],> [data-tier="m"]))) .probe-flow__caption-desc{font-size:calc(1.25*var(--u));margin-top:calc(0.35*var(--u));}
+
+/* ▸ hero（probe-hero）：data-grow 掛 .probe-hero__desc；階段 tier m／s（說明段字少就放大、放寬） */
+.probe-hero__desc[data-tier="m"]{font-size:calc(2.1*var(--u));max-width:80%;}
+.probe-hero__desc[data-tier="s"]{font-size:calc(2.5*var(--u));max-width:85%;line-height:1.6;}
+
+/* ===== 隱藏頁（presenter.js 按 H；<section class="slide" data-hidden>）===== */
+.progress--hidden{color:#B35A00;font-weight:700;}
+@media print{.slide[data-hidden]{display:none!important;}}
+
+/* ===== 2026-12-03 清爽模式＋設計元件（經驗來源：臺師大師培學院合作簡報、實驗教育課程構想）=====
+   用法與原則見 template-spec.md §十、slide-system.md §四 Pattern 11。 */
+
+/* 清爽模式：<html class="bg-tint clean">。拿掉左上灰色小標與大標上方綠線（使用者兩份簡報都手動拿掉）。
+   page-label__num 仍留在 DOM 裡（頁碼檢查、編輯定位照常），只是不顯示。要舊樣子就拿掉 clean。 */
+html.clean .page-label{display:none!important;}
+html.clean :is(.probe-cards__hero,.probe-grid__hero,.probe-kpi__hero,.probe-rows__hero,.probe-split__hero,.probe-spotlight__hero,.probe-steps__hero,.probe-video__hero){border-top:none!important;padding-top:0!important;}
+
+/* 螢光筆（下半段）：句子裡最該被記住的幾個字。全頁 1 處，全篇 ≤ 6 處。整段方塊底色用既有的 .hi */
+.hi-under{background:linear-gradient(transparent 55%,var(--hi-yellow) 55%);padding:0 0.12em;color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+
+/* 柔卡：白底、大圓角、淡陰影、不加上框線。取代「米白卡＋綠色上框」當預設內容卡 */
+.card-soft{background:#fff;border-radius:calc(2 * var(--u));box-shadow:var(--shadow-card);padding:calc(2.2 * var(--u)) calc(2.6 * var(--u));min-height:0;}
+.card-soft--dark{background:var(--green-dark);color:#fff;}
+.card-soft--dark :is(b,strong,h3){color:var(--hi-yellow);}
+
+/* 圖示圓章：inline SVG（stroke=currentColor）包在淺綠圓底裡，放卡片左側或標題前 */
+.ic-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:calc(6 * var(--u));height:calc(6 * var(--u));border-radius:50%;background:var(--ana-pale-2);color:var(--green-dark);}
+.ic-badge svg{width:58%;height:58%;}
+.ic-badge--dark{background:var(--green-dark);color:var(--hi-yellow);}
+
+/* 編號串點：三個要點上下排、虛線串起來、最後一點深綠底收結論
+   <div class="chain"><div class="chain__pt"><div class="chain__n">1</div><div><b>標題</b><span>一句話</span></div></div>…<div class="chain__pt chain__pt--key">…</div></div> */
+.chain{display:grid;grid-auto-rows:minmax(0,1fr);gap:calc(1.4 * var(--u));min-height:0;position:relative;}
+.chain::before{content:"";position:absolute;left:calc(4.4 * var(--u));top:calc(3 * var(--u));bottom:calc(3 * var(--u));border-left:calc(0.35 * var(--u)) dashed var(--vi-light-green);}
+.chain__pt{position:relative;display:flex;align-items:center;gap:calc(1.8 * var(--u));background:#fff;border-radius:calc(1.8 * var(--u));box-shadow:var(--shadow-card);padding:calc(1.2 * var(--u)) calc(2.2 * var(--u));min-height:0;}
+.chain__pt > div:last-child{display:flex;flex-direction:column;gap:calc(0.4 * var(--u));min-width:0;}
+.chain__n{flex:none;width:calc(4.6 * var(--u));height:calc(4.6 * var(--u));border-radius:50%;background:var(--ana-pale-2);color:var(--green-dark);font-size:calc(2.4 * var(--u));font-weight:700;display:flex;align-items:center;justify-content:center;}
+.chain__pt b{font-size:calc(2.5 * var(--u));color:var(--green-dark);line-height:1.3;}
+.chain__pt span{font-size:calc(2.1 * var(--u));color:var(--ink);line-height:1.4;}
+.chain__pt--key{background:var(--green-dark);}
+.chain__pt--key b{color:var(--hi-yellow);} .chain__pt--key span{color:#fff;}
+.chain__pt--key .chain__n{background:var(--hi-yellow);}
+
+/* 引言卡：照片＋中文大字（意譯）＋英文原文＋出處。照片用 style="background-image:url(...)" 給在 .quote-card__ph */
+.quote-card{display:grid;grid-template-columns:calc(14 * var(--u)) minmax(0,1fr);column-gap:calc(3 * var(--u));align-items:center;background:var(--ana-pink-2);border-radius:calc(2.2 * var(--u));box-shadow:var(--shadow-card);padding:calc(2.6 * var(--u)) calc(3.2 * var(--u));}
+.quote-card__ph{width:calc(14 * var(--u));aspect-ratio:1;border-radius:50%;background-size:cover;background-position:50% 20%;background-color:var(--ana-pale-2);border:calc(0.5 * var(--u)) solid #fff;box-shadow:var(--shadow-card);}
+.quote-card__body{display:flex;flex-direction:column;gap:calc(1 * var(--u));min-width:0;}
+.quote-card__zh{font-size:calc(3 * var(--u));font-weight:700;color:var(--ink);line-height:1.5;}
+.quote-card__en{font-size:calc(1.7 * var(--u));color:var(--mid-gray);font-style:italic;line-height:1.5;}
+.quote-card__by{font-size:calc(1.8 * var(--u));color:var(--green-dark);font-weight:700;}
+.quote-card--nophoto{grid-template-columns:minmax(0,1fr);}
+
+/* 不換行：時間軸標籤、短詞組（「研究、見習」這種斷在中間很難看的） */
+.nowrap{white-space:nowrap;}
+
+/* ==========================================================================
+   美數學院 頁框與版型（2026-12-13）
+   約定：下面的 class 名稱已被〈課後共學說明會〉頁面使用，不可改名（00_bridge.css 的全部 token 與 class 都在這裡）。
+   ========================================================================== */
+.deck,.slide{background:#FFFFFF;}
+/* 底部綠帶（手冊每頁底部的綠帶）。滿版照片頁加 .ana-full 拿掉 */
+/* 底部帶色：2026-12-13 老師「底部先換回淡綠」（現行簡報母片的淡綠）；要改回手冊亮綠就把 --ana-band 設成 var(--ana-green) */
+:root{--ana-band:var(--ana-pale);}
+.slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(0.9 * var(--u));background:var(--ana-band);z-index:4;pointer-events:none;}
+.slide.ana-full::after{display:none;}
+@media print{.deck,.slide{background:#FFFFFF;}}
+
+/* ── 內頁大標（手冊「標題1」：Noto Sans CJK TC Bold＋Avenir Next Demi Bold；綠字）── */
+.ana-title{font-size:calc(3.3 * var(--u));font-weight:700;color:var(--ana-green);line-height:1.3;letter-spacing:.02em;flex:none;}
+.ana-sub{font-size:calc(2 * var(--u));font-weight:500;color:var(--mid-gray);line-height:1.6;margin-top:calc(0.6 * var(--u));flex:none;}
+.ana-title + .ana-sub{margin-top:calc(0.5 * var(--u));}
+/* 英文、數字要用品牌英文字時（大數字、英文小標）*/
+.ana-en{font-family:var(--ana-font-latin);}
+
+/* ── 章節頁 .ana-chapter：淡綠底、左下「花形（手冊 P.15 輔助圖形）＋章號」、右側 ANA 七巧板造型（角色手冊 p.14 官方造型，原色） ──
+   <section class="slide ana-chapter">
+     <div class="ana-chapter__num">01</div><div class="ana-chapter__en">CHAPTER ONE</div><div class="ana-chapter__title">章名</div> …
+   右側 ANA 依章節頁出現順序自動輪替（正方形→展翅→房子→小鳥），也可加 .ana-chapter--square／--wings／--house／--bird／--person 指定。
+   （現行簡報母片用的是白色半透明的 ANA；手冊只有綠色單色版與邊線版，沒有白色版，所以這裡用官方原色。） */
+.slide.ana-chapter{background:var(--ana-pale);padding:0 calc(8 * var(--u));display:grid;
+  grid-template-columns:calc(14 * var(--u)) minmax(0,1fr);grid-template-rows:1fr auto auto calc(13 * var(--u));
+  column-gap:calc(2.6 * var(--u));align-items:end;}
+.slide.ana-chapter::before{content:"";position:absolute;z-index:0;pointer-events:none;right:calc(8 * var(--u));top:calc(9 * var(--u));
+  width:calc(32 * var(--u));height:calc(29 * var(--u));background:url(brand/ana-square.png) center/contain no-repeat;}
+.slide.ana-chapter:nth-child(4n+2 of .ana-chapter)::before{background-image:url(brand/ana-wings.png);width:calc(36 * var(--u));}
+.slide.ana-chapter:nth-child(4n+3 of .ana-chapter)::before{background-image:url(brand/ana-house.png);}
+.slide.ana-chapter:nth-child(4n+4 of .ana-chapter)::before{background-image:url(brand/ana-bird.png);}
+.slide.ana-chapter.ana-chapter--square::before{background-image:url(brand/ana-square.png);width:calc(30 * var(--u));}
+.slide.ana-chapter.ana-chapter--wings::before{background-image:url(brand/ana-wings.png);width:calc(36 * var(--u));}
+.slide.ana-chapter.ana-chapter--house::before{background-image:url(brand/ana-house.png);width:calc(30 * var(--u));}
+.slide.ana-chapter.ana-chapter--bird::before{background-image:url(brand/ana-bird.png);width:calc(30 * var(--u));}
+.slide.ana-chapter.ana-chapter--person::before{background-image:url(brand/ana-person.png);width:calc(30 * var(--u));height:calc(34 * var(--u));top:calc(7 * var(--u));}
+.ana-chapter > *{position:relative;z-index:1;}
+.ana-chapter__num{grid-column:1;grid-row:2 / 4;align-self:center;width:calc(14 * var(--u));aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;background:url(brand/ana-flower.svg) center/contain no-repeat;
+  font-family:var(--ana-font-latin);font-size:calc(5.6 * var(--u));font-weight:600;line-height:1;color:var(--ana-green);letter-spacing:.02em;padding-top:calc(0.3 * var(--u));}
+.ana-chapter__en{grid-column:2;grid-row:2;font-family:var(--ana-font-latin);font-size:calc(1.8 * var(--u));font-weight:600;letter-spacing:.24em;color:var(--ana-deep);line-height:1.2;}
+.ana-chapter__title{grid-column:2;grid-row:3;font-size:var(--fs-chapter-title);font-weight:700;color:var(--ana-ink);line-height:1.25;margin-top:calc(0.8 * var(--u));letter-spacing:.02em;}
+.ana-chapter .brand-footer{position:absolute;}
+body.mode-plan .slide.active.ana-chapter{display:grid;}
+@media print{.slide.ana-chapter{display:grid!important;}}
+
+/* ── 封面 .ana-cover：白底、上方品牌線、左側標題、右下 ANU（坐著畫畫）、底部淡綠帶＋logo ──
+   建議內容（都可省）：.ana-cover__pill（品牌膠囊）、.ana-cover__kicker（學期／場次）、.ana-cover__title（主標）、.ana-cover__sub。
+   上方品牌線的右側標語用 --ana-cover-tagline 改（預設「玩出孩子的關鍵學習！」＝現行簡報母片） */
+.slide.ana-cover{padding:calc(7 * var(--u)) calc(8 * var(--u)) calc(9 * var(--u));justify-content:center;gap:calc(1.2 * var(--u));
+  background:url(brand/anu-cover.png) right calc(9 * var(--u)) bottom calc(1.2 * var(--u)) / auto 48% no-repeat,
+             linear-gradient(to top, var(--ana-pale) calc(6.4 * var(--u)), #FFFFFF calc(6.4 * var(--u)));}
+.slide.ana-cover::before{content:"Art & Numeracy Academy";position:absolute;top:calc(3.2 * var(--u));left:calc(4 * var(--u));right:calc(4 * var(--u));
+  font-family:var(--ana-font-latin);font-size:calc(1.4 * var(--u));font-weight:600;letter-spacing:.06em;color:var(--ana-deep);line-height:calc(2 * var(--u));
+  background:linear-gradient(var(--ana-pale),var(--ana-pale)) no-repeat calc(24 * var(--u)) 50% / calc(100% - 46 * var(--u)) 2px;pointer-events:none;}
+.slide.ana-cover::after{content:var(--ana-cover-tagline,"玩出孩子的關鍵學習！");left:auto;right:calc(4 * var(--u));top:calc(3.2 * var(--u));bottom:auto;height:auto;
+  background:none;font-size:calc(1.4 * var(--u));font-weight:500;color:var(--ana-deep);line-height:calc(2 * var(--u));letter-spacing:.04em;}
+.ana-cover > :not(.brand-footer):not(.plan-note){max-width:58%;position:relative;z-index:1;}
+.ana-cover .brand-footer{top:auto;right:auto;left:calc(4 * var(--u));bottom:calc(1.8 * var(--u));--ana-logo-h:calc(2.6 * var(--u));}
+.ana-cover__pill{align-self:flex-start;display:inline-flex;align-items:center;gap:.6em;border:calc(0.25 * var(--u)) solid var(--ana-green);border-radius:100vw;
+  padding:calc(0.5 * var(--u)) calc(1.8 * var(--u));font-size:calc(2 * var(--u));font-weight:700;color:var(--ana-deep);box-shadow:calc(0.35 * var(--u)) calc(0.35 * var(--u)) 0 var(--ana-green);background:#fff;}
+.ana-cover__kicker{font-size:calc(2.6 * var(--u));font-weight:500;color:var(--ana-deep);letter-spacing:.04em;margin-top:calc(1.6 * var(--u));}
+.ana-cover__title{font-size:var(--fs-cover-title);font-weight:700;color:var(--ana-green);line-height:1.25;letter-spacing:.03em;}
+.ana-cover__sub{font-size:calc(2.2 * var(--u));font-weight:500;color:var(--ana-ink);line-height:1.6;}
+
+/* ── 結尾頁 .ana-end：淡綠底大面積裝飾。預設＝右側「ANU 搭 ANA 火箭」（角色手冊 P.10 官方造型）＋左側放你的收尾句 ──
+   .ana-end--thanks：左側加「Thanks for listening!」圖形字（現行簡報母片）
+   .ana-end--qa    ：中央「Q & A」圖形字（現行簡報母片），不放角色
+   建議內容：.ana-end__line（收尾大字，可多個）；logo 在底部置中。 */
+.slide.ana-end{padding:calc(7 * var(--u)) calc(8 * var(--u)) calc(9 * var(--u));justify-content:center;gap:calc(1.2 * var(--u));
+  background:url(brand/anu-ana-rocket.png) right calc(9 * var(--u)) top 48% / auto 66% no-repeat, var(--ana-pale);}
+.slide.ana-end::after{background:var(--ana-green);}
+.ana-end > :not(.brand-footer):not(.plan-note){max-width:52%;position:relative;z-index:1;}
+.ana-end .brand-footer{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:calc(2.6 * var(--u));--ana-logo-h:calc(2.6 * var(--u));}
+.ana-end__line{font-size:calc(4 * var(--u));font-weight:700;color:var(--ana-deep);line-height:1.45;letter-spacing:.04em;}
+.ana-end__line + .ana-end__line{padding-left:calc(3 * var(--u));}
+.slide.ana-end--thanks::before{content:"";position:absolute;left:calc(9 * var(--u));top:44%;width:calc(30 * var(--u));aspect-ratio:6.15;
+  background:url(brand/ana-thanks.png) center/contain no-repeat;pointer-events:none;}
+.slide.ana-end--qa{background:url(brand/ana-qa.png) center 44% / auto 24% no-repeat, var(--ana-pale);}
+
+/* ── 照片頁輔助（照片放大、一頁一個主角；不裁切：框比例＝圖比例，或用 contain）── */
+.ana-photo{display:block;max-width:100%;max-height:100%;border-radius:var(--radius-md);object-fit:contain;}
+.ana-cite{font-size:calc(1.4 * var(--u));color:var(--mid-gray);line-height:1.5;}
+
+/* ── 版型 evidence_photo（.ana-evidence）：左大照片、右「數字＋說明＋出處」、最多三項要點 ── */
+.ana-evidence{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:calc(3.6 * var(--u));align-items:center;margin-top:calc(2.4 * var(--u));}
+.ana-evidence__ph{min-height:0;height:100%;display:flex;align-items:center;justify-content:center;}
+.ana-evidence__ph img{max-width:100%;max-height:100%;border-radius:var(--radius-md);object-fit:contain;display:block;}
+.ana-evidence__side{display:flex;flex-direction:column;gap:calc(1.4 * var(--u));min-width:0;}
+.ana-evidence__big{font-family:var(--ana-font-latin);font-size:calc(7 * var(--u));font-weight:700;color:var(--ana-green);line-height:1;}
+.ana-evidence__big small{font-size:.42em;font-weight:600;margin-left:.15em;}
+.ana-evidence__what{font-size:calc(2.2 * var(--u));font-weight:500;color:var(--ana-ink);line-height:1.55;}
+.ana-evidence__pts{list-style:none;display:flex;flex-direction:column;gap:calc(0.8 * var(--u));border-top:2px solid var(--ana-pale);padding-top:calc(1.4 * var(--u));}
+.ana-evidence__pts li{position:relative;padding-left:calc(2.2 * var(--u));font-size:calc(2 * var(--u));line-height:1.55;color:var(--ana-ink);}
+.ana-evidence__pts li::before{content:"";position:absolute;left:0;top:.42em;width:calc(1.1 * var(--u));height:calc(1.1 * var(--u));border-radius:0 100% 0 0;background:var(--ana-green);}
+
+/* ── 版型 photo_strip（.ana-strip）：標題＋短句＋2–3 張照片一排（一組照片說一件事）── */
+.ana-strip{flex:1;min-height:0;display:flex;gap:calc(1.6 * var(--u));align-items:center;justify-content:center;margin-top:calc(2.4 * var(--u));}
+.ana-strip > figure{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(0.8 * var(--u));}
+.ana-strip > figure img{max-width:100%;max-height:100%;min-height:0;border-radius:var(--radius-md);object-fit:contain;display:block;}
+.ana-strip figcaption{font-size:calc(1.8 * var(--u));color:var(--ana-ink);text-align:center;line-height:1.4;}
+
+/* ── 版型 text_rules（.ana-rules）：小標＋條列；內容一長就拆頁，不縮字 ── */
+.ana-rules{flex:1;min-height:0;display:grid;grid-auto-flow:row;align-content:start;gap:calc(2 * var(--u));margin-top:calc(2.8 * var(--u));}
+.ana-rules--2col{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(4 * var(--u));}
+.ana-rules__group{display:flex;flex-direction:column;gap:calc(0.8 * var(--u));min-width:0;}
+.ana-rules__head{display:flex;align-items:center;gap:calc(1 * var(--u));font-size:calc(2.4 * var(--u));font-weight:700;color:var(--ana-ink);line-height:1.35;}
+.ana-rules__head::before{content:"";flex:none;width:calc(1.5 * var(--u));height:calc(1.5 * var(--u));border-radius:100% 0 0 0;background:var(--ana-green);}
+.ana-rules__list{list-style:none;display:flex;flex-direction:column;gap:calc(0.5 * var(--u));padding-left:calc(2.5 * var(--u));}
+.ana-rules__list li{position:relative;padding-left:calc(1.6 * var(--u));font-size:calc(2 * var(--u));line-height:1.6;color:var(--ana-ink);}
+.ana-rules__list li::before{content:"";position:absolute;left:0;top:.68em;width:calc(0.6 * var(--u));height:calc(0.6 * var(--u));border-radius:50%;background:var(--ana-green);}
+.ana-note{background:var(--ana-pale-2);border-radius:var(--radius-md);padding:calc(1.2 * var(--u)) calc(1.8 * var(--u));font-size:calc(2 * var(--u));line-height:1.6;color:var(--ana-ink);}
+.ana-note b{color:var(--ana-deep);}
+
+/* ── 小裝飾：手冊 P.15 輔助圖形（不搶照片、不擋字；pointer-events:none）── */
+.ana-deco{position:absolute;pointer-events:none;z-index:0;background:url(brand/ana-aux.svg) center/contain no-repeat;}
+.ana-deco--strip{left:0;right:0;bottom:calc(0.9 * var(--u));height:calc(6 * var(--u));background-size:auto 100%;background-repeat:repeat-x;opacity:.9;}
+.ana-deco--flower{width:calc(8 * var(--u));aspect-ratio:1;background-image:url(brand/ana-flower-green.svg);}
+
+/* 編輯模式的品牌色（presenter 注入的工具 UI 沿用數感版，只把虛線顏色換成美數綠）*/
+.is-editable{outline-color:rgba(92,134,46,.55);}
+.is-editable:hover{outline-color:rgba(92,134,46,.9);}
+.is-editable:focus{outline-color:var(--ana-deep);background:rgba(252,206,194,.35);}
