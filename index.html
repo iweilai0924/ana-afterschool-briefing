@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="deck-build" content="20261213-135048">
+<meta name="deck-build" content="20261213-140244">
 <title>115 學年度下學期 課後共學說明會｜美數學院</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -956,6 +956,61 @@
 .yc58-main{left:0;bottom:0;width:calc(40*var(--u));}                                  /* 869×652 → 高 30u（原頁 23u 的 1.3 倍） */
 .yc58-row{position:absolute;left:calc(42.4*var(--u));right:0;bottom:0;display:flex;align-items:flex-end;gap:calc(1.4*var(--u));}
 .yc58-row .yc-ph{position:static;flex:none;width:calc(13.6*var(--u));}                      /* 489×652 → 13.6u × 18.1u */
+/* ---- 51_alt3_s26.css ---- */
+/* 51_alt3_s26.css — 第三輪試做：原 pptx 第 26 頁（安森校第二頁）兩個方案。class 前綴 z26-，色彩只用 token。
+   沿用系列舞台 .ya-stage（86u × 37.5u）。照片只設一邊、另一邊由 aspect-ratio 算（框比例＝照片比例，不裁切）；小圓角、不加陰影。
+   三張照片比例：教室一 1509×1536、教室二 1474×1501、閱讀角 1509×1536（都接近方形 0.982）。 */
+.z26-ph{position:absolute;overflow:hidden;line-height:0;border-radius:calc(.5*var(--u));}
+.z26-ph img{display:block;width:100%;height:100%;}
+.z26-ph.cam::after{display:none;}
+.z26-ph.cam img{transition-timing-function:cubic-bezier(.25,.1,.25,1)!important;}
+.z26-lead{position:absolute;margin:0;align-items:flex-start;word-break:keep-all;}
+
+/* ---- 方案 A：主照居中偏右、四周風車式 ----
+   主照（教室一，慢鏡頭）滿高放中間；左欄：說明句貼頂、閱讀角貼底；右欄：教室側拍貼頂，右下刻意留白（和左上說明句成對角）。
+   兩張配照同寬 22.18u，欄距都是 2.4u；上緣、下緣共用舞台邊線。 */
+.z26a-lead{left:0;top:0;width:calc(22.18*var(--u));}
+.z26a-hero{left:calc(24.58*var(--u));top:0;height:100%;}                /* 高 37.5u → 寬 36.84u */
+.z26a-nook{left:0;bottom:0;width:calc(22.18*var(--u));}                  /* 高 22.58u */
+.z26a-side{right:0;top:0;width:calc(22.18*var(--u));}                    /* 高 22.59u */
+
+/* ---- 方案 B：雙聯大照在上、說明句當圖說在下；閱讀角單獨一張、下緣對齊說明句 ----
+   教室一＋教室二並成一組雙聯照（縫 0.6u、同高 30u），左上；說明句一行放在雙聯照下方，左緣對齊；
+   閱讀角寬 23.3u 貼右下，下緣＝舞台底；上緣比雙聯照低，形成一高一低兩條線。 */
+.z26b-pair{position:absolute;left:0;top:0;display:flex;gap:calc(.6*var(--u));height:calc(30*var(--u));}
+.z26b-pair > .z26-ph{position:relative;height:100%;flex:none;}
+.z26b-lead{left:0;bottom:0;}
+.z26b-nook{right:0;bottom:0;width:calc(23.3*var(--u));}                  /* 高 23.72u */
+/* ---- 52_alt3_s58n.css ---- */
+/* 52_alt3_s58n.css — 第三輪試做：新頁 58n（聖誕花圈DIY）兩個方案。class 前綴 z58-，色彩只用 token。
+   照片：三張直幅 489×652、一張橫幅 869×652（從截圖裁的）。框只設一邊、另一邊由比例推得 → 不裁不變形。
+   解析度：1920 寬投影時 1u＝19.2px；直幅高 34u＝652px（1:1）。本檔最大的照片是 A 的主角直幅高 40u（1.18 倍）。
+   座標以安全框（86u × 44.25u）為準。 */
+
+.z58-stage{position:absolute;inset:0;}
+.z58-stage .ana-title{position:absolute;left:0;top:0;margin:0;white-space:nowrap;}
+.z58-ph{position:absolute;display:block;height:auto;max-width:none;border-radius:calc(.5*var(--u));}
+.z58-label{position:absolute;left:0;display:flex;align-items:center;gap:calc(.8*var(--u));margin:0;
+  font-size:calc(2.4*var(--u));font-weight:700;color:var(--ana-ink);line-height:1.3;white-space:nowrap;}
+.z58-ico{display:block;flex:none;width:1.25em;height:1.25em;}
+
+/* ---- 方案 A：左欄（標題、活動名、手冊花形排成的花圈）＋右側拼貼（主角直幅＋橫幅疊兩張直幅），照片上下緣對齊 ----
+   拼貼高 H＝40u（上緣 4.25u、下緣貼安全框底）。
+   主角直幅：40u 高 → 30u 寬。右塊：橫幅寬 Wb、下方兩張直幅各 (Wb−1.4)/2 寬；0.75Wb＋1.4＋(Wb−1.4)/2×4/3＝40 → Wb＝27.906u。 */
+.z58a-label{top:calc(7.4*var(--u));}
+.z58a-hero{left:calc(26.694*var(--u));bottom:0;width:calc(30*var(--u));}                 /* 489×652 → 30u × 40u */
+.z58a-wide{right:0;top:calc(4.25*var(--u));width:calc(27.906*var(--u));}                 /* 869×652 → 27.906u × 20.937u */
+.z58a-s1{left:calc(58.094*var(--u));bottom:0;width:calc(13.253*var(--u));}               /* 489×652 → 13.253u × 17.671u */
+.z58a-s2{right:0;bottom:0;width:calc(13.253*var(--u));}
+.z58-wreath{position:absolute;left:calc(.2*var(--u));bottom:0;width:calc(15.5*var(--u));height:calc(15.5*var(--u));display:block;overflow:visible;}
+
+/* ---- 方案 B：呼應 S58（同一個大標、活動名在同一高度），下方一整條拼貼：橫幅主照｜兩張小直幅疊放｜直幅，
+   和 S58 每組「疊放＋直立」的節奏相同。帶高 H：4/3H＋3/4H＋(H−1.4)×3/8＋2×1.4＝86 → H＝34.058u（1920 投影時橫幅約 1:1）。 */
+.z58b-label{top:calc(6.1*var(--u));}
+.z58b-wide{left:0;bottom:0;width:calc(45.411*var(--u));}                                 /* 869×652 → 45.411u × 34.058u */
+.z58b-s1{left:calc(46.811*var(--u));top:calc(10.192*var(--u));width:calc(12.247*var(--u));} /* 489×652 → 12.247u × 16.329u */
+.z58b-s2{left:calc(46.811*var(--u));bottom:0;width:calc(12.247*var(--u));}
+.z58b-hero{right:0;bottom:0;width:calc(25.544*var(--u));}                                 /* 489×652 → 25.544u × 34.058u */
 </style>
 </head>
 <body>
@@ -1457,17 +1512,17 @@
     
 </section>
 <!-- s26_ansen-2.html -->
-<section class="slide" data-src="s26" data-frag="s26_ansen-2">
+<section class="slide ya-page" data-src="s26" data-frag="s26_ansen-2">
     <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
     <div class="slide-frame">
       <div class="ana-title">安森校 <span class="ma-bar">|</span> 新生南路一段161巷4-1號</div>
-      <div class="ma-lead"><ul class="ma-bul"><li>主要學員組成：幸安國小、龍安國小</li></ul></div>
-      <div class="ma-body ma-body--center">
-        <div class="ma-row" style="--h:28.2">
-          <div class="cam ma-camph" data-cam="50,45,1.1" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1509/1536"><img src="assets/s26_2_2c54a02e95.jpg" alt=""></div>
-          <div class="ma-camph ma-camph--still" style="aspect-ratio:1474/1501"><img src="assets/s26_3_edd0e27128.jpg" alt=""></div>
-          <div class="ma-camph ma-camph--still" style="aspect-ratio:1509/1536"><img src="assets/s26_4_7b8a641c59.jpg" alt=""></div>
+      <div class="ya-stage">
+        <div class="z26b-pair">
+          <div class="cam z26-ph" data-cam="50,45,1.1" data-cam-auto data-cam-speed="16" data-cam-delay="0.3" data-cam-drift="off" style="aspect-ratio:1509/1536"><img src="assets/s26_2_2c54a02e95.jpg" alt=""></div>
+          <div class="z26-ph" style="aspect-ratio:1474/1501"><img src="assets/s26_3_edd0e27128.jpg" alt=""></div>
         </div>
+        <div class="ma-lead z26-lead z26b-lead"><ul class="ma-bul"><li>主要學員組成：幸安國小、龍安國小</li></ul></div>
+        <div class="z26-ph z26b-nook" style="aspect-ratio:1509/1536"><img src="assets/s26_4_7b8a641c59.jpg" alt=""></div>
       </div>
     </div>
     
@@ -1920,15 +1975,13 @@
 <section class="slide" data-src="s58n" data-frag="s58n_聖誕花圈">
   <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
   <div class="slide-frame">
-    <div class="ana-title">各項親子活動</div>
-    <div class="mc-body mc-xmas">
-      <div class="mc-act__label"><svg class="mc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l1 2.1 2.3.3-1.7 1.6.4 2.3L12 7.4 10 8.5l.4-2.3-1.7-1.6 2.3-.3z" fill="#F2B632"/><path d="M12 7.8 6.2 14h2.6L5 18.8h14L15.2 14h2.6z" fill="var(--ana-green)"/><rect x="10.6" y="18.8" width="2.8" height="3" rx=".5" fill="#9A7B4F"/><circle cx="10" cy="13.4" r="1" fill="var(--ana-pink)"/><circle cx="14.2" cy="16.2" r="1" fill="var(--ana-pink)"/><circle cx="9.2" cy="17.2" r=".9" fill="#fff"/></svg><span>聖誕花圈DIY</span></div>
-      <div class="mc-xmas__row">
-        <img class="mc-photo" src="assets/graded/s58n_wreath_1.jpg" alt="孩子拿著自己做的聖誕花圈">
-        <img class="mc-photo" src="assets/graded/s58n_wreath_2.jpg" alt="家長與兩個孩子拿著聖誕花圈合照">
-        <img class="mc-photo" src="assets/new/s58n_wreath_3.jpg" alt="家長與孩子拿著聖誕花圈比 YA">
-        <img class="mc-photo" src="assets/graded/s58n_wreath_4.jpg" alt="家長與兩個孩子各拿一個聖誕花圈">
-      </div>
+    <div class="z58-stage">
+      <div class="ana-title">各項親子活動</div>
+      <div class="z58-label z58b-label"><svg class="z58-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 7.4 8.6h2.5L5.6 14.4h2.8L4 20.4h16l-4.4-6h2.8l-4.3-5.8h2.5z" fill="var(--ana-green)"/><rect x="10.9" y="20.4" width="2.2" height="2.4" rx=".4" fill="var(--ana-deep)"/></svg><span>聖誕花圈DIY</span></div>
+      <img class="z58-ph z58b-wide" src="assets/graded/s58n_wreath_4.jpg" alt="家長與兩個孩子各拿一個聖誕花圈">
+      <img class="z58-ph z58b-s1" src="assets/graded/s58n_wreath_2.jpg" alt="家長與兩個孩子拿著聖誕花圈合照">
+      <img class="z58-ph z58b-s2" src="assets/new/s58n_wreath_3.jpg" alt="家長與孩子拿著聖誕花圈比 YA">
+      <img class="z58-ph z58b-hero" src="assets/graded/s58n_wreath_1.jpg" alt="孩子拿著自己做的聖誕花圈">
     </div>
   </div>
   
