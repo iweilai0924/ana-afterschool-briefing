@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="deck-build" content="20261213-125542">
+<meta name="deck-build" content="20261213-125930">
 <title>115 學年度下學期 課後共學說明會｜美數學院</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,11 +45,11 @@
 .ma-03__mascot{bottom:calc(3.4*var(--u));}
 
 /* ---------- 04 AI 教育投入（2026-12-13 換新版） ---------- */
-.ma-04{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:calc(1.4*var(--u));align-items:start;align-content:center;}
-.ma-04__card{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0;}   /* 四張照片比例不同（均一那張 16:9）：用 subgrid 讓照片底邊與下面的字對齊 */
+.ma-04{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);column-gap:calc(1.4*var(--u));align-items:start;align-content:center;}
+.ma-04__card{display:grid;grid-row:1 / span 3;grid-template-rows:subgrid;min-width:0;}   /* 四張照片比例不同（均一那張 16:9）：用 subgrid 讓照片底邊與下面的字對齊 */
 .ma-04__card > img{width:100%;height:auto;align-self:end;}
 .ma-04__when{margin-top:calc(1.6*var(--u));padding-top:calc(1*var(--u));border-top:calc(.3*var(--u)) solid var(--ana-green);font-size:calc(2.1*var(--u));font-weight:700;color:var(--ana-deep);line-height:1.2;font-variant-numeric:tabular-nums;}
-.ma-04__what{margin-top:calc(.9*var(--u));min-height:calc(2*1.35*2.4*var(--u));font-size:calc(2*var(--u));font-weight:700;color:var(--ana-ink);line-height:1.4;white-space:nowrap;}
+.ma-04__what{padding-top:calc(1*var(--u));border-top:calc(.3*var(--u)) solid var(--ana-green);margin-top:calc(1.6*var(--u));min-height:calc(2*1.35*2.4*var(--u));font-size:calc(2*var(--u));font-weight:700;color:var(--ana-ink);line-height:1.4;white-space:nowrap;}
 .ma-04__role{align-self:start;justify-self:start;margin-top:calc(1*var(--u));padding:calc(.35*var(--u)) calc(1.5*var(--u));border-radius:999px;background:var(--ana-pale);font-size:calc(2.1*var(--u));font-weight:700;color:var(--ana-deep);line-height:1.4;}
 
 /* ---------- 05 做為父母 ---------- */
@@ -207,6 +207,10 @@
 .ma-30__stack > img{width:100%;height:auto;}
 .ma-30__tall{height:calc(32.85*var(--u));width:auto;}
 .ma-11__cite a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor;}   /* 出處連結：維持灰字，不用瀏覽器預設藍色底線 */
+
+/* S4（2026-12-13 第三次）：年份拿掉 → 事項上方改接綠色細線；「與談人」橫跨第 3、4 張卡置中 */
+.ma-04__card:nth-child(1){grid-column:1;}.ma-04__card:nth-child(2){grid-column:2;}.ma-04__card:nth-child(3){grid-column:3;}.ma-04__card:nth-child(4){grid-column:4;}
+.ma-04__role--span{grid-column:3 / 5;grid-row:3;justify-self:center;}
 /* ---- 22_mb.css ---- */
 /* 22_mb.css — 原 pptx 第 32–55 頁（第三章「課程規劃」）。class 前綴 mb-，色彩只用 token。 */
 
@@ -807,27 +811,23 @@
       <div class="ma-body ma-04">
         <div class="ma-04__card">
           <img class="ma-ph" src="assets/new/junyi-ai-framework.jpg" alt="2026 全國中文 AI 素養框架首發會，賴以威（左一）與其他審定學者拿著《中小學 AI 素養框架》合影">
-          <div class="ma-04__when">2026 年 12 月</div>
           <div class="ma-04__what">《中小學 AI<br>素養框架》中文版</div>
           <div class="ma-04__role">審定學者之一</div>
         </div>
         <div class="ma-04__card">
           <img class="ma-ph" src="assets/new/moe-ai-teaching-2026.jpg" alt="115 年人工智慧（AI）教學實踐計畫期中成果發表暨分享會，賴以威在台上分享">
-          <div class="ma-04__when">2026 年 11 月</div>
           <div class="ma-04__what">中小學 AI<br>教學實踐計畫</div>
           <div class="ma-04__role">計畫主持人之一</div>
         </div>
         <div class="ma-04__card">
           <img class="ma-ph" src="assets/new/future-edu-forum-2025.jpg" alt="新北市 2025 未來教育國際論壇「AI 教育×永續使命」焦點座談，賴以威（左二）為與談人">
-          <div class="ma-04__when">2025 年 6 月</div>
           <div class="ma-04__what">2025 未來教育<br>國際論壇<br>「AI 教育 × 永續使命」</div>
-          <div class="ma-04__role">與談人</div>
         </div>
         <div class="ma-04__card">
           <img class="ma-ph" src="assets/s04_1_a4b7e32e04.jpg" alt="均一舉辦的 2030 教育 AI 年會趨勢論壇，賴以威與談">
-          <div class="ma-04__when">均一教育平台</div>
           <div class="ma-04__what">2030 教育 AI 年會<br>趨勢論壇</div>
         </div>
+        <div class="ma-04__role ma-04__role--span">與談人</div>
       </div>
     </div>
     
@@ -907,7 +907,7 @@
     
 </section>
 <!-- s10_self-learning.html -->
-<section class="slide" data-src="s10" data-frag="s10_self-learning">
+<section class="slide" data-src="s10" data-frag="s10_self-learning" data-hidden>
     <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
     <div class="slide-frame">
       <div class="ana-title">自己找方法與答案：自主學習</div>
@@ -922,7 +922,7 @@
     
 </section>
 <!-- s11_self-learning-data.html -->
-<section class="slide" data-src="s11" data-frag="s11_self-learning-data" data-hidden>
+<section class="slide" data-src="s11" data-frag="s11_self-learning-data">
     <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
     <div class="slide-frame">
       <div class="ana-title">自己找方法與答案：自主學習</div>
