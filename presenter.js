@@ -1145,3 +1145,175 @@
   });
 })();
 /* ── 鏡頭感 camera 結束 ── */
+
+/* ── 簡報者模式 speaker（patch_speaker.py）開始 ── 2026-12-13 同事：「播放時沒辦法看到逐字稿，不像投影片那樣有備忘錄模式」
+ * 這段的原始檔是 present-pipeline-v1/speaker.js；patch_speaker.py 把它塞進（或更新）各 kit 的 presenter.js。
+ *
+ * 用法：播放時按 S → 另開一個「簡報者視窗」（拖到筆電螢幕上），投影幕那個視窗照常全螢幕播放。
+ *   簡報者視窗：左上＝目前這頁、右上＝下一頁、下方＝這頁的講者備註（字可放大縮小）、上方＝頁碼／計時／時鐘。
+ *   兩邊同步：在任一個視窗按簡報筆／方向鍵／空白，兩邊一起前進後退（揭曉步驟、隱藏頁、慢鏡頭都照主視窗的規則）。
+ *   備註來源：每頁 <aside class="plan-note"> 裡的 .plan-note__source（只顯示這一塊，不顯示 plan-note__meta 的製作註記）；
+ *   開頭的 <b>講者備註</b>／<b>逐字講稿</b> 這類標籤會拿掉。沒有就顯示「這頁沒有講者備註」。
+ * 同步用 BroadcastChannel（同一台電腦、同一個瀏覽器）；簡報者視窗網址＝原網址加 ?speaker。
+ */
+(function () {
+  if (window.__speakerKit) return; window.__speakerKit = true;
+  var CH = 'deck-speaker:' + location.pathname;
+  var bc = ('BroadcastChannel' in window) ? new BroadcastChannel(CH) : null;
+  var isSpeaker = /[?&]speaker\b/.test(location.search);
+  function slidesAll() { return Array.prototype.slice.call(document.querySelectorAll('.deck > .slide')); }
+  function activeIndex() { var s = slidesAll(); for (var i = 0; i < s.length; i++) if (s[i].classList.contains('active')) return i; return 0; }
+
+  /* ───────── 主視窗（投影幕）───────── */
+  if (!isSpeaker) {
+    if (!bc) return;
+    var last = -1;
+    function announce(force) {
+      var i = activeIndex(); if (!force && i === last) return; last = i;
+      bc.postMessage({ type: 'slide', i: i, n: slidesAll().length });
+    }
+    new MutationObserver(function () { announce(false); })
+      .observe(document.querySelector('.deck') || document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+    bc.onmessage = function (e) {
+      var m = e.data || {};
+      if (m.type === 'hello') announce(true);
+      if (m.type === 'key') {   // 簡報者視窗按的鍵：在主視窗重播一次，照主視窗的規則（揭曉、隱藏頁…）前進後退
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: m.key, code: m.code || '', bubbles: true, cancelable: true }));
+        document.dispatchEvent(new KeyboardEvent('keyup', { key: m.key, code: m.code || '', bubbles: true, cancelable: true }));
+      }
+      if (m.type === 'goto') {
+        var cur = activeIndex(), tgt = m.i;
+        if (tgt === cur) return;
+        location.hash = '#' + (tgt + 1);
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }
+    };
+    document.addEventListener('keydown', function (e) {
+      if (e.isTrusted === false) return;
+      if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey &&
+          !document.documentElement.classList.contains('edit-on') && !(e.target && e.target.isContentEditable)) {
+        e.preventDefault();
+        var url = location.href.split('#')[0]; url += (url.indexOf('?') >= 0 ? '&' : '?') + 'speaker';
+        var w = window.open(url + '#' + (activeIndex() + 1), 'deck-speaker', 'width=1280,height=800');
+        if (w) w.focus();
+      }
+    }, true);
+    return;
+  }
+
+  /* ───────── 簡報者視窗 ───────── */
+  var css = '' +
+    'html.speaker-mode,html.speaker-mode body{background:#1f2420!important;overflow:hidden;}' +
+    'html.speaker-mode .deck,html.speaker-mode .progress,html.speaker-mode #edit-bar,html.speaker-mode .mode-hint,html.speaker-mode #plan-panel,html.speaker-mode #overview{display:none!important;}' +
+    '.spk{position:fixed;inset:0;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto 1fr;gap:14px;padding:14px 18px 18px;color:#eef2ea;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;box-sizing:border-box;}' +
+    '.spk__bar{grid-column:1/3;display:flex;align-items:center;gap:22px;font-size:20px;}' +
+    '.spk__page{font-weight:700;font-variant-numeric:tabular-nums;}' +
+    '.spk__timer{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;color:#c9e7a3;}' +
+    '.spk__clock{opacity:.65;font-variant-numeric:tabular-nums;}' +
+    '.spk__sp{flex:1;}' +
+    '.spk button{font:inherit;font-size:15px;color:#eef2ea;background:#323a33;border:1px solid #4a554b;border-radius:8px;padding:6px 12px;cursor:pointer;}' +
+    '.spk button:hover{background:#3d473e;}' +
+    '.spk__lab{font-size:14px;letter-spacing:.08em;opacity:.6;margin:0 0 6px;}' +
+    '.spk__stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#fff;container-type:inline-size;}' +
+    '.spk__stage > .slide{opacity:1!important;pointer-events:none!important;position:absolute;inset:0;}' +
+    '.spk__stage .plan-note{display:none!important;}' +
+    '.spk__cur{grid-column:1;grid-row:2;}' +
+    '.spk__next{grid-column:2;grid-row:2;align-self:start;}' +
+    '.spk__next .spk__stage{opacity:.92;}' +
+    '.spk__end{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px dashed #4a554b;border-radius:6px;opacity:.6;}' +
+    '.spk__notes{grid-column:1/3;grid-row:3;min-height:0;overflow:auto;background:#272d28;border-radius:8px;padding:16px 22px;line-height:1.75;}' +
+    '.spk__notes .spk__txt{font-size:var(--spk-fs,26px);}' +
+    '.spk__notes .spk__none{opacity:.5;}' +
+    '.spk__hidden[hidden]{display:none!important;}' +
+    '.spk__hidden{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:6px;background:#6b5a1e;font-size:14px;}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  document.documentElement.classList.add('speaker-mode');
+  document.title = '簡報者｜' + document.title;
+
+  var ui = document.createElement('div'); ui.className = 'spk';
+  ui.innerHTML =
+    '<div class="spk__bar"><span class="spk__page"></span><span class="spk__hidden" hidden>隱藏頁</span>' +
+    '<span class="spk__timer">00:00</span><button type="button" data-a="pause">暫停</button><button type="button" data-a="reset">歸零</button>' +
+    '<span class="spk__sp"></span><span class="spk__clock"></span>' +
+    '<button type="button" data-a="fs-">字 −</button><button type="button" data-a="fs+">字 ＋</button></div>' +
+    '<div class="spk__cur"><div class="spk__lab">目前這頁</div><div class="spk__stage" data-k="cur"></div></div>' +
+    '<div class="spk__next"><div class="spk__lab">下一頁</div><div class="spk__stage" data-k="next"></div></div>' +
+    '<div class="spk__notes"><div class="spk__lab">講者備註</div><div class="spk__txt"></div></div>';
+  document.body.appendChild(ui);
+
+  var FS_KEY = 'deck-speaker-fs', fs = 26;
+  try { fs = +localStorage.getItem(FS_KEY) || 26; } catch (e) {}
+  function setFs(v) { fs = Math.max(16, Math.min(48, v)); ui.style.setProperty('--spk-fs', fs + 'px'); try { localStorage.setItem(FS_KEY, fs); } catch (e) {} }
+  setFs(fs);
+
+  var t0 = Date.now(), paused = false, pausedAt = 0;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var ms = (paused ? pausedAt : Date.now()) - t0, s = Math.floor(ms / 1000);
+    ui.querySelector('.spk__timer').textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+    var d = new Date(); ui.querySelector('.spk__clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  setInterval(tick, 500); tick();
+
+  ui.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+    var a = b.getAttribute('data-a');
+    if (a === 'reset') { t0 = Date.now(); pausedAt = t0; }
+    if (a === 'pause') { if (paused) { t0 += Date.now() - pausedAt; paused = false; b.textContent = '暫停'; } else { pausedAt = Date.now(); paused = true; b.textContent = '繼續'; } }
+    if (a === 'fs+') setFs(fs + 2);
+    if (a === 'fs-') setFs(fs - 2);
+    tick();
+  }, true);
+
+  function snapshot(slide, box) {
+    box.innerHTML = '';
+    if (!slide) return;
+    var c = slide.cloneNode(true);
+    c.classList.remove('active'); c.removeAttribute('id');
+    c.querySelectorAll('.is-pending').forEach(function (el) { el.classList.remove('is-pending'); });   // 目前頁：揭曉的內容先全部看得到
+    c.querySelectorAll('script').forEach(function (el) { el.remove(); });
+    c.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    box.appendChild(c);
+  }
+  function notesOf(slide) {
+    var src = slide && slide.querySelector('.plan-note .plan-note__source');
+    if (!src) return '';
+    var c = src.cloneNode(true);
+    var b = c.querySelector('b');
+    if (b && /講者備註|逐字講稿|講述要點|對應原文|講稿/.test(b.textContent) && c.firstChild === b) b.remove();
+    var html = c.innerHTML.replace(/^\s*(<br\s*\/?>\s*)+/, '').trim();
+    if (!c.textContent.replace(/[（）()\s]/g, '').length || /^（?(原檔)?無講者備註|^（?新頁，無講者備註/.test(c.textContent.trim())) return '';
+    return html;
+  }
+  function render(i) {
+    var s = slidesAll(); if (!s.length) return;
+    i = Math.max(0, Math.min(s.length - 1, i));
+    var nxt = -1; for (var j = i + 1; j < s.length; j++) if (!s[j].hasAttribute('data-hidden')) { nxt = j; break; }
+    ui.querySelector('.spk__page').textContent = '第 ' + (i + 1) + ' / ' + s.length + ' 頁';
+    ui.querySelector('.spk__hidden').hidden = !s[i].hasAttribute('data-hidden');
+    snapshot(s[i], ui.querySelector('[data-k="cur"]'));
+    var nb = ui.querySelector('[data-k="next"]');
+    if (nxt >= 0) { nb.className = 'spk__stage'; snapshot(s[nxt], nb); } else { nb.className = 'spk__end'; nb.innerHTML = '最後一頁了'; }
+    var n = notesOf(s[i]), t = ui.querySelector('.spk__txt');
+    t.innerHTML = n || '<span class="spk__none">這頁沒有講者備註</span>';
+    ui.querySelector('.spk__notes').scrollTop = 0;
+  }
+
+  // 鍵盤：翻頁鍵轉給主視窗（主視窗決定揭曉／隱藏頁），自己不翻
+  var NAV = { ArrowRight: 1, ArrowLeft: 1, ArrowDown: 1, ArrowUp: 1, PageDown: 1, PageUp: 1, ' ': 1, Home: 1, End: 1 };
+  window.addEventListener('keydown', function (e) {
+    if (NAV[e.key]) { e.preventDefault(); e.stopImmediatePropagation(); if (bc) bc.postMessage({ type: 'key', key: e.key, code: e.code }); return; }
+    if (e.key === '+' || e.key === '=') { setFs(fs + 2); e.stopImmediatePropagation(); return; }
+    if (e.key === '-') { setFs(fs - 2); e.stopImmediatePropagation(); return; }
+    e.stopImmediatePropagation();   // 其他鍵（E、H、O…）在簡報者視窗不作用，免得誤觸
+  }, true);
+  window.addEventListener('click', function (e) { if (!e.target.closest('.spk button')) { e.stopImmediatePropagation(); } }, true);
+
+  var start = parseInt((location.hash || '#1').slice(1), 10) - 1 || 0;
+  render(start);
+  if (bc) {
+    bc.onmessage = function (e) { var m = e.data || {}; if (m.type === 'slide') render(m.i); };
+    bc.postMessage({ type: 'hello' });
+  }
+})();
+/* ── 簡報者模式 speaker 結束 ── */

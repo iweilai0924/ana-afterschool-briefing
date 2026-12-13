@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="deck-build" content="20261213-140244">
+<meta name="deck-build" content="20261213-142520">
 <title>115 學年度下學期 課後共學說明會｜美數學院</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1011,6 +1011,17 @@
 .z58b-s1{left:calc(46.811*var(--u));top:calc(10.192*var(--u));width:calc(12.247*var(--u));} /* 489×652 → 12.247u × 16.329u */
 .z58b-s2{left:calc(46.811*var(--u));bottom:0;width:calc(12.247*var(--u));}
 .z58b-hero{right:0;bottom:0;width:calc(25.544*var(--u));}                                 /* 489×652 → 25.544u × 34.058u */
+/* ---- 62_alt4c_s04.css ---- */
+/* S4（2026-12-13 第四次）：照片當主角 2×2、標題在左欄、圖說疊在照片下緣 */
+.z4{padding:0;}
+.z4__title{position:absolute;left:var(--edge-x);top:calc(9*var(--u));width:calc(25*var(--u));font-size:calc(3*var(--u));line-height:1.35;}
+.z4__grid{position:absolute;left:calc(32*var(--u));right:calc(3*var(--u));top:calc(7.5*var(--u));bottom:calc(2.6*var(--u));display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(1*var(--u));}
+.z4__cell{position:relative;margin:0;overflow:hidden;border-radius:calc(.5*var(--u));align-self:end;aspect-ratio:3/2;width:100%;}
+.z4__cell--wide{aspect-ratio:1925/1058;}
+.z4__cell img{display:block;width:100%;height:100%;}
+.z4__cell figcaption{position:absolute;left:0;right:0;bottom:0;padding:calc(3*var(--u)) calc(1.4*var(--u)) calc(1*var(--u));background:linear-gradient(to top,rgba(20,24,20,.72),rgba(20,24,20,0));color:#fff;font-size:calc(1.9*var(--u));font-weight:700;line-height:1.35;}
+.z4__role{position:absolute;left:calc(1*var(--u));top:calc(1*var(--u));padding:calc(.35*var(--u)) calc(1.1*var(--u));border-radius:999px;background:var(--ana-green);color:#fff;font-size:calc(1.7*var(--u));font-weight:700;line-height:1.3;}
+.z4__role--pair{left:50%;top:75%;transform:translate(-50%,-50%);z-index:2;box-shadow:0 0 0 calc(.35*var(--u)) #fff;}
 </style>
 </head>
 <body>
@@ -1069,33 +1080,17 @@
     
 </section>
 <!-- s04_tech.html -->
-<section class="slide" data-src="s04" data-frag="s04_tech">
-    <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
-    <div class="slide-frame">
-      <div class="ana-title">科技領域的一員，投入AI教育</div>
-      <div class="ma-body ma-04">
-        <div class="ma-04__card">
-          <img class="ma-ph" src="assets/new/junyi-ai-framework.jpg" alt="2026 全國中文 AI 素養框架首發會，賴以威（左一）與其他審定學者拿著《中小學 AI 素養框架》合影">
-          <div class="ma-04__what">《中小學 AI<br>素養框架》中文版</div>
-          <div class="ma-04__role">審定學者之一</div>
-        </div>
-        <div class="ma-04__card">
-          <img class="ma-ph" src="assets/new/moe-ai-teaching-2026.jpg" alt="115 年人工智慧（AI）教學實踐計畫期中成果發表暨分享會，賴以威在台上分享">
-          <div class="ma-04__what">中小學 AI<br>教學實踐計畫</div>
-          <div class="ma-04__role">計畫主持人之一</div>
-        </div>
-        <div class="ma-04__card">
-          <img class="ma-ph" src="assets/new/future-edu-forum-2025.jpg" alt="新北市 2025 未來教育國際論壇「AI 教育×永續使命」焦點座談，賴以威（左二）為與談人">
-          <div class="ma-04__what">2025 未來教育<br>國際論壇<br>「AI 教育 × 永續使命」</div>
-        </div>
-        <div class="ma-04__card">
-          <img class="ma-ph" src="assets/s04_1_a4b7e32e04.jpg" alt="均一舉辦的 2030 教育 AI 年會趨勢論壇，賴以威與談">
-          <div class="ma-04__what">2030 教育 AI 年會<br>趨勢論壇</div>
-        </div>
-        <div class="ma-04__role ma-04__role--span">與談人</div>
-      </div>
-    </div>
-    
+<section class="slide z4" data-src="s04" data-frag="s04_tech">
+  <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
+  <div class="z4__title ana-title">科技領域的一員，<br>投入AI教育</div>
+  <div class="z4__grid">
+    <figure class="z4__cell"><img src="assets/new/junyi-ai-framework.jpg" alt="2026 全國中文 AI 素養框架首發會，賴以威（左一）與其他審定學者拿著《中小學 AI 素養框架》合影"><span class="z4__role">審定學者之一</span><figcaption>《中小學 AI 素養框架》中文版</figcaption></figure>
+    <figure class="z4__cell"><img src="assets/new/moe-ai-teaching-2026.jpg" alt="115 年人工智慧（AI）教學實踐計畫期中成果發表暨分享會，賴以威在台上分享"><span class="z4__role">計畫主持人之一</span><figcaption>中小學 AI 教學實踐計畫</figcaption></figure>
+    <figure class="z4__cell"><img src="assets/new/future-edu-forum-2025.jpg" alt="新北市 2025 未來教育國際論壇「AI 教育×永續使命」焦點座談，賴以威（左二）為與談人"><figcaption>2025 未來教育國際論壇<br>「AI 教育 × 永續使命」</figcaption></figure>
+    <figure class="z4__cell z4__cell--wide"><img src="assets/s04_1_a4b7e32e04.jpg" alt="均一舉辦的 2030 教育 AI 年會趨勢論壇，賴以威與談"><figcaption>2030 教育 AI 年會 趨勢論壇</figcaption></figure>
+    <span class="z4__role z4__role--pair">與談人</span>
+  </div>
+  
 </section>
 <!-- s05_parents.html -->
 <section class="slide" data-src="s05" data-frag="s05_parents">
