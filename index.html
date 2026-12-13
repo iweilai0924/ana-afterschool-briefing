@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="deck-build" content="20261213-125930">
+<meta name="deck-build" content="20261213-134019">
 <title>115 學年度下學期 課後共學說明會｜美數學院</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -746,6 +746,95 @@
 .s15-svg .s15-gloss{font-size:20px;font-weight:500;fill:var(--ana-ink);}
 .s15-go{fill:none;stroke:var(--ana-green);stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round;}
 .s15-go__tip{fill:var(--ana-green);}
+/* ---- 31_alt_a.css ---- */
+/* 31_alt_a.css — 試做版（排版對照用）第 41–43 頁。class 前綴 xa-，色彩只用 token。
+   安全框 = 86u × 44.25u。照片一律只設寬、高度 auto（框比例＝照片比例，不裁切）。 */
+
+/* ---- 共用 ---- */
+.xa-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;word-break:keep-all;}
+.xa-title{font-size:calc(4.6*var(--u));line-height:1.2;margin-top:calc(1.6*var(--u));letter-spacing:.04em;}
+.xa-sub{margin-top:calc(1.2*var(--u));font-size:calc(2.4*var(--u));font-weight:500;line-height:1.5;color:var(--ana-ink);letter-spacing:.02em;}
+.xa-ph{position:absolute;display:block;height:auto;max-width:none;border-radius:var(--radius-md);box-shadow:var(--shadow-elevated);}
+
+/* ---- 第 41 頁：左文右圖，三張照片交錯拼貼 ---- */
+.xa41{flex:1;min-height:0;display:grid;grid-template-columns:calc(31*var(--u)) 1fr;column-gap:calc(3*var(--u));align-items:center;}
+.xa41 .xa-sub{margin-top:calc(1*var(--u));}
+.xa41-book{display:block;margin-top:calc(3*var(--u));margin-left:calc(-1.2*var(--u));width:calc(14*var(--u));height:auto;}
+.xa41-collage{position:relative;width:calc(52*var(--u));height:calc(43.6*var(--u));justify-self:end;}
+.xa41-a{left:0;top:0;width:calc(25.5*var(--u));}                                  /* 1458×1364 → 高 23.86u */
+.xa41-b{left:0;top:calc(25.3*var(--u));width:calc(25.5*var(--u));}                 /* 1983×1419 → 高 18.25u */
+.xa41-c{right:0;top:calc(9*var(--u));width:calc(25.1*var(--u));}                   /* 1408×1436 → 高 25.6u，上下錯開置中 */
+.xa41-collage::before{content:"";position:absolute;left:calc(13*var(--u));top:calc(4.5*var(--u));right:calc(4*var(--u));bottom:calc(4.5*var(--u));border-radius:calc(2.4*var(--u));background:var(--ana-pale-2);}
+
+/* ---- 第 42 頁：一半一半（左：文字＋作品照；右：淡綠底＋放大的書中圖表） ---- */
+.xa42{flex:1;min-height:0;display:grid;grid-template-columns:calc(33*var(--u)) 1fr;column-gap:calc(4.5*var(--u));}
+.xa42-left{display:flex;flex-direction:column;min-width:0;word-break:keep-all;}
+.xa42-left .xa-title{margin-top:0;}
+.xa42-left .xa-sub{margin-top:calc(1.4*var(--u));}
+.xa42-photo{position:static;margin-top:auto;width:100%;}                            /* 2000×1500 → 33u × 24.75u */
+.xa42-right{position:relative;margin:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;}
+.xa42-right::before{content:"";position:absolute;z-index:-1;left:calc(-2.5*var(--u));right:calc(-7*var(--u));top:calc(-6*var(--u));bottom:calc(-6*var(--u));background:var(--ana-pale-2);}
+.xa42-chart{position:static;width:100%;box-shadow:0 calc(.5*var(--u)) calc(2*var(--u)) rgba(0,0,0,.10);}   /* 1024×539 → 48.5u × 25.5u */
+.xa42-cap{margin-top:calc(1.2*var(--u));font-size:calc(2.2*var(--u));font-weight:500;color:var(--ana-deep);line-height:1.3;letter-spacing:.02em;}
+
+/* ---- 第 43 頁：一大一小交疊（文字在左） ---- */
+.xa43{flex:1;min-height:0;display:grid;grid-template-columns:calc(27*var(--u)) 1fr;column-gap:calc(2*var(--u));align-items:center;}
+.xa43-cluster{position:relative;width:calc(57*var(--u));height:calc(44.25*var(--u));justify-self:end;}
+.xa43-main{right:0;top:calc(1.5*var(--u));width:calc(45*var(--u));}               /* 2000×1500 → 高 33.75u */
+.xa43-small{position:absolute;left:0;bottom:calc(.4*var(--u));width:calc(24*var(--u));line-height:0;z-index:2;
+  border:calc(.6*var(--u)) solid var(--paper);border-radius:calc(1.4*var(--u));overflow:hidden;
+  box-shadow:0 calc(.8*var(--u)) calc(2.6*var(--u)) rgba(0,0,0,.18);}
+.xa43-small img{display:block;width:100%;height:auto;}                              /* 1814×1297 → 22.8u × 16.3u */
+.xa43-cluster::before{content:"";position:absolute;left:calc(7*var(--u));top:0;width:calc(15*var(--u));height:calc(15*var(--u));border-radius:50%;background:var(--ana-pink-2);}
+/* ---- 32_alt_b.css ---- */
+/* 32_alt_b.css — 排版試做版 B：原 pptx 第 44–46 頁（藝數創造／專題式學習／成果發表）。class 前綴 xb-，色彩只用 token。 */
+
+/* ---- 共用：拍立得、紙膠帶、花形 ---- */
+.xb-pol{position:absolute;line-height:0;}
+.xb-pol__img{display:block;height:auto;max-width:none;box-sizing:content-box;padding:calc(1.2*var(--u)) calc(1.2*var(--u)) calc(4.2*var(--u));background:var(--paper);border-radius:calc(.3*var(--u));
+  box-shadow:0 calc(.35*var(--u)) calc(1.6*var(--u)) rgba(60,60,60,.16),0 0 0 1px rgba(60,60,60,.05);}
+.xb-tape{position:absolute;left:50%;top:calc(-1.75*var(--u));width:calc(8*var(--u));height:calc(2.6*var(--u));z-index:2;}
+.xb-tape--pink{background:color-mix(in srgb,var(--ana-pink) 82%,transparent);transform:translateX(-50%) rotate(-4deg);}
+.xb-tape--green{background:color-mix(in srgb,var(--ana-green) 50%,transparent);transform:translateX(-50%) rotate(5deg);}
+.xb-flower{position:absolute;pointer-events:none;aspect-ratio:1;background:url(brand/ana-flower.svg) center/contain no-repeat;}
+
+/* ---- 第 44 頁：拍立得拼貼（左文字、右作品牆） ---- */
+.xb44 .slide-frame{justify-content:center;}
+.xb44-text{width:calc(23*var(--u));display:flex;flex-direction:column;align-items:flex-start;}
+.xb44-title{margin-top:calc(2*var(--u));}
+.xb44-sub{margin-top:calc(1.6*var(--u));padding-top:calc(1.8*var(--u));border-top:calc(.35*var(--u)) solid var(--ana-pale);font-size:calc(2.3*var(--u));font-weight:500;line-height:1.6;letter-spacing:.02em;color:var(--ana-ink);}
+.xb44-wall{position:absolute;left:calc(31.5*var(--u));right:0;top:calc(8*var(--u));bottom:calc(3.2*var(--u));background:var(--ana-pale-2);border-radius:calc(2.4*var(--u)) 0 0 calc(2.4*var(--u));}
+.xb44-pol--a{left:calc(3*var(--u));top:calc(4.6*var(--u));transform:rotate(-3deg);z-index:1;}
+.xb44-pol--b{left:calc(35.2*var(--u));top:calc(14.2*var(--u));transform:rotate(2.5deg);z-index:2;}
+.xb44-flower{right:calc(3.4*var(--u));top:calc(2.6*var(--u));width:calc(7*var(--u));}
+.xb44-flower--sm{right:auto;top:auto;left:calc(4.4*var(--u));bottom:calc(3.6*var(--u));width:calc(6.4*var(--u));background-image:url(brand/ana-flower-pale.svg);}
+
+/* ---- 第 45 頁：一大兩小（標題列＋主角照＋右側兩張同寬疊放） ---- */
+.xb45-head{display:flex;align-items:center;gap:calc(1.6*var(--u));flex:none;}
+.xb45-sub{margin-left:calc(.8*var(--u));padding-left:calc(2*var(--u));border-left:calc(.35*var(--u)) solid var(--ana-pale);font-size:calc(2.3*var(--u));font-weight:500;line-height:1.4;letter-spacing:.02em;color:var(--ana-ink);white-space:nowrap;}
+.xb45-grid{--H:calc(36*var(--u));--g:calc(1.4*var(--u));position:relative;margin-top:calc(2.6*var(--u));display:flex;gap:calc(1.6*var(--u));align-self:flex-start;}
+.xb45-grid::before{content:"";position:absolute;left:calc(3*var(--u));right:calc(-2*var(--u));top:calc(2.4*var(--u));bottom:calc(-1.8*var(--u));background:var(--ana-pale-2);border-radius:calc(2*var(--u));z-index:-1;}
+.xb45-hero{display:block;height:var(--H);width:auto;max-width:none;border-radius:var(--radius-md);box-shadow:var(--shadow-elevated);}
+/* 兩張同寬：寬＝(H−間距)÷(1237/1635＋1536/1849) */
+.xb45-stack{display:flex;flex-direction:column;gap:var(--g);width:calc((var(--H) - var(--g)) / 1.58729);}
+.xb45-sm{display:block;width:100%;height:auto;border-radius:var(--radius-md);box-shadow:var(--shadow-elevated);}
+.xb45 .slide-frame{isolation:isolate;}
+
+/* ---- 第 46 頁：舞台展示（三角旗＋展覽牆＋淡綠舞台） ---- */
+.xb46-bunting{position:absolute;left:0;top:calc(1.2*var(--u));width:calc(77*var(--u));height:calc(4*var(--u));overflow:visible;}
+.xb46-rope{fill:none;stroke:var(--mid-gray);stroke-width:1.4;opacity:.55;}
+.xb46-flag--g{fill:var(--ana-green);}
+.xb46-flag--p{fill:var(--ana-pink);}
+.xb46-flag--l{fill:var(--ana-pale);}
+.xb46-ph{position:absolute;display:block;width:auto;max-width:none;border-radius:var(--radius-md);box-shadow:0 calc(.8*var(--u)) calc(2.4*var(--u)) rgba(60,60,60,.16);}
+.xb46-ph--1{left:0;top:calc(11*var(--u));height:calc(22.5*var(--u));}
+.xb46-ph--2{left:calc(25.63*var(--u));top:calc(8.5*var(--u));height:calc(26*var(--u));}
+.xb46-ph--3{left:calc(56.99*var(--u));top:calc(9.5*var(--u));height:calc(23.5*var(--u));}
+.xb46-stage{position:absolute;left:0;right:0;bottom:0;height:calc(14.2*var(--u));padding-bottom:calc(.9*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--ana-pale-2);border-top:calc(1*var(--u)) solid var(--ana-pale);}
+.xb46-head{display:flex;align-items:center;gap:calc(1.6*var(--u));}
+.xb46-title{color:var(--ana-deep);}
+.xb46-sub{margin-top:calc(.9*var(--u));font-size:calc(2.3*var(--u));font-weight:500;line-height:1.4;letter-spacing:.02em;color:var(--ana-ink);}
 </style>
 </head>
 <body>
@@ -1458,10 +1547,19 @@
 <section class="slide" data-src="s41" data-frag="s41_情感教育">
 <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
 <div class="slide-frame">
-<div class="mb-top"><div><div class="mb-head"><span class="mb-tag mb-tag--base">基礎</span><div class="ana-title">情感教育</div></div>
-<div class="mb-sub">從覺察情緒到培養恆毅力</div></div>
-<img class="mb-book" src="assets/s41_3_0d54435331.jpg" alt=""></div>
-<div class="mb-body"><div class="mb-row" style="--h:calc(22.5*var(--u))"><img class="mb-ph" src="assets/s41_4_971eee4bf8.jpg" alt=""><img class="mb-ph" src="assets/s41_5_4494bc5b4b.jpg" alt=""><img class="mb-ph" src="assets/s41_6_1791e3d367.jpg" alt=""></div></div>
+<div class="xa41">
+<div class="xa-text">
+<span class="mb-tag mb-tag--base">基礎</span>
+<div class="ana-title xa-title">情感教育</div>
+<div class="xa-sub">從覺察情緒到培養恆毅力</div>
+<img class="xa41-book" src="assets/s41_3_0d54435331.jpg" alt="">
+</div>
+<div class="xa41-collage">
+<img class="xa-ph xa41-a" src="assets/s41_4_971eee4bf8.jpg" alt="">
+<img class="xa-ph xa41-b" src="assets/s41_5_4494bc5b4b.jpg" alt="">
+<img class="xa-ph xa41-c" src="assets/s41_6_1791e3d367.jpg" alt="">
+</div>
+</div>
 </div>
 
 </section>
@@ -1469,9 +1567,17 @@
 <section class="slide" data-src="s42" data-frag="s42_美感培養">
 <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
 <div class="slide-frame">
-<div class="mb-head"><span class="mb-tag mb-tag--base">基礎</span><div class="ana-title">美感培養</div></div>
-<div class="mb-sub">生活中發現美，激發創意與設計思考</div>
-<div class="mb-body"><div class="mb-row" style="--h:calc(25*var(--u))"><img class="mb-ph" src="assets/s42_5_ee725f79d5.jpg" alt=""><figure class="mb-fig"><img class="mb-ph" src="assets/s42_3_5753db689d.jpg" alt=""><figcaption class="mb-cap">《進化思考》太刀川英輔</figcaption></figure></div></div>
+<div class="xa42">
+<div class="xa42-left">
+<div class="mb-head"><span class="mb-tag mb-tag--base">基礎</span><div class="ana-title xa-title">美感培養</div></div>
+<div class="xa-sub">生活中發現美，<br>激發創意與設計思考</div>
+<img class="xa-ph xa42-photo" src="assets/s42_5_ee725f79d5.jpg" alt="">
+</div>
+<figure class="xa42-right">
+<img class="xa-ph xa42-chart" src="assets/s42_3_5753db689d.jpg" alt="">
+<figcaption class="xa42-cap">《進化思考》太刀川英輔</figcaption>
+</figure>
+</div>
 </div>
 
 </section>
@@ -1479,39 +1585,61 @@
 <section class="slide" data-src="s43" data-frag="s43_雙語科學">
 <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
 <div class="slide-frame">
-<div class="mb-head"><span class="mb-tag mb-tag--cross">跨域</span><div class="ana-title">雙語科學</div></div>
-<div class="mb-sub">探究、創造、實驗，結合沉浸英語體驗 (中文授課)</div>
-<div class="mb-body"><div class="mb-row" style="--h:calc(29.5*var(--u))"><div class="mb-masked"><img class="mb-ph" src="assets/s43_3_c899516b67.jpg" alt=""><i class="mb-mask" style="left:33.14%;top:65.03%;width:4.53%;height:3.19%"></i><i class="mb-mask" style="left:54.95%;top:54.57%;width:4.53%;height:3.19%"></i><i class="mb-mask" style="left:74.25%;top:43.13%;width:4.53%;height:5.28%"></i></div><img class="mb-ph" src="assets/s43_6_35b66e20fe.jpg" alt=""></div></div>
+<div class="xa43">
+<div class="xa-text">
+<span class="mb-tag mb-tag--cross">跨域</span>
+<div class="ana-title xa-title">雙語科學</div>
+<div class="xa-sub">探究、創造、實驗，<br>結合沉浸英語體驗 <br>(中文授課)</div>
+</div>
+<div class="xa43-cluster">
+<img class="xa-ph xa43-main" src="assets/s43_6_35b66e20fe.jpg" alt="">
+<div class="xa43-small"><img src="assets/s43_3_c899516b67.jpg" alt=""><i class="mb-mask" style="left:33.14%;top:65.03%;width:4.53%;height:3.19%"></i><i class="mb-mask" style="left:54.95%;top:54.57%;width:4.53%;height:3.19%"></i><i class="mb-mask" style="left:74.25%;top:43.13%;width:4.53%;height:5.28%"></i></div>
+</div>
+</div>
 </div>
 
 </section>
 <!-- s44_藝數創造.html -->
-<section class="slide" data-src="s44" data-frag="s44_藝數創造">
+<section class="slide xb44" data-src="s44" data-frag="s44_藝數創造">
 <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
+<div class="xb44-wall">
+<span class="xb-flower xb44-flower" aria-hidden="true"></span><span class="xb-flower xb44-flower xb44-flower--sm" aria-hidden="true"></span>
+<div class="xb-pol xb44-pol--a"><span class="xb-tape xb-tape--pink" aria-hidden="true"></span><img class="xb-pol__img" style="width:calc(31*var(--u))" src="assets/s44_3_1515ad9b01.jpg" alt=""></div>
+<div class="xb-pol xb44-pol--b"><span class="xb-tape xb-tape--green" aria-hidden="true"></span><img class="xb-pol__img" style="width:calc(29*var(--u))" src="assets/s44_4_d9269b9d72.jpg" alt=""></div>
+</div>
 <div class="slide-frame">
-<div class="mb-head"><span class="mb-tag mb-tag--cross">跨域</span><div class="ana-title">藝數創造</div></div>
-<div class="mb-sub">數學結合藝術，貼近生活的跨域體驗</div>
-<div class="mb-body"><div class="mb-row" style="--h:calc(29.5*var(--u))"><img class="mb-ph" src="assets/s44_3_1515ad9b01.jpg" alt=""><img class="mb-ph" src="assets/s44_4_d9269b9d72.jpg" alt=""></div></div>
+<div class="xb44-text">
+<span class="mb-tag mb-tag--cross">跨域</span>
+<div class="ana-title xb44-title">藝數創造</div>
+<div class="xb44-sub">數學結合藝術，<br>貼近生活的跨域體驗</div>
+</div>
 </div>
 
 </section>
 <!-- s45_專題式學習.html -->
-<section class="slide" data-src="s45" data-frag="s45_專題式學習">
+<section class="slide xb45" data-src="s45" data-frag="s45_專題式學習">
 <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
 <div class="slide-frame">
-<div class="mb-head"><span class="mb-tag mb-tag--pbl">PBL</span><div class="ana-title">專題式學習</div></div>
-<div class="mb-sub">引發興趣、主動學習、獨立思考與解決問題</div>
-<div class="mb-body"><div class="mb-row" style="--h:calc(21.5*var(--u))"><img class="mb-ph" src="assets/s45_4_38821b085f.jpg" alt=""><img class="mb-ph" src="assets/s45_3_0ff9108973.jpg" alt=""><img class="mb-ph" src="assets/s45_5_908a53c050.jpg" alt=""></div></div>
+<div class="xb45-head"><span class="mb-tag mb-tag--pbl">PBL</span><div class="ana-title">專題式學習</div><div class="xb45-sub">引發興趣、主動學習、獨立思考與解決問題</div></div>
+<div class="xb45-grid">
+<img class="xb45-hero" src="assets/s45_5_908a53c050.jpg" alt="">
+<div class="xb45-stack"><img class="xb45-sm" src="assets/s45_4_38821b085f.jpg" alt=""><img class="xb45-sm" src="assets/s45_3_0ff9108973.jpg" alt=""></div>
+</div>
 </div>
 
 </section>
 <!-- s46_專題式學習成果發表.html -->
-<section class="slide" data-src="s46" data-frag="s46_專題式學習成果發表">
+<section class="slide xb46" data-src="s46" data-frag="s46_專題式學習成果發表">
 <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
 <div class="slide-frame">
-<div class="mb-head"><span class="mb-tag mb-tag--pbl">PBL</span><div class="ana-title">專題式學習成果發表</div></div>
-<div class="mb-sub">成果展現、建立表達力與自信心</div>
-<div class="mb-body"><div class="mb-row" style="--h:calc(24.2*var(--u))"><img class="mb-ph" src="assets/s46_3_19f28b3472.jpg" alt=""><img class="mb-ph" src="assets/s46_4_8d1a26a1b3.jpg" alt=""><img class="mb-ph" src="assets/s46_5_207915b8b1.jpg" alt=""></div></div>
+<svg class="xb46-bunting" viewBox="0 0 770 40" aria-hidden="true"><path class="xb46-rope" d="M0 3 Q192.5 27 385 3 Q577.5 27 770 3"/><path class="xb46-flag xb46-flag--g" d="M12 4.4 L36 7.1 L24 27.8Z"/><path class="xb46-flag xb46-flag--p" d="M46 8.0 L70 10.1 L58 31.1Z"/><path class="xb46-flag xb46-flag--l" d="M80 10.9 L104 12.5 L92 33.7Z"/><path class="xb46-flag xb46-flag--g" d="M114 13.0 L138 14.0 L126 35.6Z"/><path class="xb46-flag xb46-flag--p" d="M148 14.4 L172 14.9 L160 36.7Z"/><path class="xb46-flag xb46-flag--l" d="M182 15.0 L206 14.9 L194 37.0Z"/><path class="xb46-flag xb46-flag--g" d="M216 14.8 L240 14.3 L228 36.6Z"/><path class="xb46-flag xb46-flag--p" d="M250 13.9 L274 12.8 L262 35.4Z"/><path class="xb46-flag xb46-flag--l" d="M284 12.3 L308 10.7 L296 33.5Z"/><path class="xb46-flag xb46-flag--g" d="M318 9.9 L342 7.8 L330 30.9Z"/><path class="xb46-flag xb46-flag--p" d="M397 4.4 L421 7.1 L409 27.8Z"/><path class="xb46-flag xb46-flag--l" d="M431 8.0 L455 10.1 L443 31.1Z"/><path class="xb46-flag xb46-flag--g" d="M465 10.9 L489 12.5 L477 33.7Z"/><path class="xb46-flag xb46-flag--p" d="M499 13.0 L523 14.0 L511 35.6Z"/><path class="xb46-flag xb46-flag--l" d="M533 14.4 L557 14.9 L545 36.7Z"/><path class="xb46-flag xb46-flag--g" d="M567 15.0 L591 14.9 L579 37.0Z"/><path class="xb46-flag xb46-flag--p" d="M601 14.8 L625 14.3 L613 36.6Z"/><path class="xb46-flag xb46-flag--l" d="M635 13.9 L659 12.8 L647 35.4Z"/><path class="xb46-flag xb46-flag--g" d="M669 12.3 L693 10.7 L681 33.5Z"/><path class="xb46-flag xb46-flag--p" d="M703 9.9 L727 7.8 L715 30.9Z"/></svg>
+<img class="xb46-ph xb46-ph--1" src="assets/s46_3_19f28b3472.jpg" alt="">
+<img class="xb46-ph xb46-ph--2" src="assets/s46_4_8d1a26a1b3.jpg" alt="">
+<img class="xb46-ph xb46-ph--3" src="assets/s46_5_207915b8b1.jpg" alt="">
+</div>
+<div class="xb46-stage">
+<div class="xb46-head"><span class="mb-tag mb-tag--pbl">PBL</span><div class="ana-title xb46-title">專題式學習成果發表</div></div>
+<div class="xb46-sub">成果展現、建立表達力與自信心</div>
 </div>
 
 </section>
