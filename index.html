@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="deck-build" content="20261213-124529">
+<meta name="deck-build" content="20261213-125257">
 <title>115 學年度下學期 課後共學說明會｜美數學院</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,7 +171,7 @@
 .ma-20::before{content:"";position:absolute;z-index:-1;left:calc(-2*var(--u));right:calc(-2*var(--u));top:42%;bottom:calc(-2.2*var(--u));border-radius:var(--radius-md);background:var(--ana-pale-2);}
 .ma-20__big{display:flex;gap:calc(var(--g)*var(--u));}
 .ma-20__big > img{height:calc(var(--H)*var(--u));width:auto;}
-.ma-20__small{display:grid;grid-template-columns:repeat(3,auto);gap:calc(var(--gs)*var(--u));}
+.ma-20__small{display:flex;flex-wrap:wrap;justify-content:center;width:calc(28.4*var(--u));gap:calc(var(--gs)*var(--u));}
 .ma-20__small > img{height:calc((var(--H) - var(--gs))/2*var(--u));width:auto;}
 /* 21：六張同大，左三張靠上、右三張往下錯開 */
 .ma-21{--h:19;--d:10;position:relative;isolation:isolate;flex-direction:row;align-items:flex-start;justify-content:center;gap:calc(2.4*var(--u));}
@@ -283,7 +283,7 @@
 .mb-tthead{display:flex;align-items:center;gap:calc(1.6*var(--u));}
 .mb-note{margin-left:auto;display:flex;align-items:center;gap:calc(.7*var(--u));font-size:calc(2.1*var(--u));font-weight:500;color:var(--ana-ink);white-space:nowrap;}
 .mb-ico{display:block;flex:none;width:calc(1.8*var(--u));height:calc(1.8*var(--u));color:var(--ana-green);}
-.mb-full-badge{display:inline-flex;align-items:center;gap:calc(.5*var(--u));padding:calc(.5*var(--u)) calc(1.3*var(--u)) calc(.5*var(--u)) calc(.9*var(--u));border-radius:calc(2*var(--u));background:var(--ana-pink);color:var(--ana-ink);font-size:calc(2.2*var(--u));font-weight:700;line-height:1;}
+.mb-full-badge{display:inline-flex;align-items:center;gap:calc(.5*var(--u));padding:calc(.55*var(--u)) calc(1.3*var(--u));letter-spacing:.08em;border-radius:calc(2*var(--u));background:var(--ana-pink);color:var(--ana-ink);font-size:calc(2.2*var(--u));font-weight:700;line-height:1;}
 .mb-full-badge .mb-ico{width:calc(2.4*var(--u));height:calc(2.4*var(--u));color:var(--ana-ink);}
 .mb-tt{width:100%;margin-top:calc(1.6*var(--u));border-collapse:separate;border-spacing:calc(.3*var(--u));table-layout:fixed;font-size:calc(1.9*var(--u));line-height:1.25;color:var(--ana-ink);}
 .mb-tt col.mb-tt__time{width:14.5%;}
@@ -556,6 +556,10 @@
 .mc-step-arrow{display:block;width:calc(2.6*var(--u));height:calc(2*var(--u));margin-left:calc(2.4*var(--u));}
 .mc-enrol__note{display:flex;gap:calc(1*var(--u));align-items:flex-start;margin-top:calc(1.6*var(--u));font-size:calc(2.1*var(--u));line-height:1.55;color:var(--ana-ink);background:var(--ana-pink-2);border-radius:var(--radius-md);padding:calc(1.2*var(--u)) calc(1.6*var(--u));}
 .mc-enrol__note .mc-ico{width:calc(2.8*var(--u));height:calc(2.8*var(--u));margin-top:calc(.1*var(--u));}
+/* S58n 聖誕花圈DIY（2026-12-13 新增頁）：活動名＋四張照片同高一排 */
+.mc-xmas{flex-direction:column;justify-content:center;gap:calc(2*var(--u));}
+.mc-xmas__row{display:flex;justify-content:center;gap:calc(1.2*var(--u));}
+.mc-xmas__row > img{height:calc(23*var(--u));width:auto;flex:none;}
 /* ---- 24_md.css ---- */
 /* 24_md.css — 原 pptx 第 78–94 頁（第六章 活動資訊、Q&A、結尾、隱藏頁）。class 前綴 md-。
    只用 00_bridge／kit 的 token（--ana-*、--mid-gray、--radius-md、--shadow-*）。 */
@@ -1146,7 +1150,6 @@
           <div class="ma-20__small">
             <img class="ma-ph" src="assets/s20_11_a351336da4.jpg" alt="">
             <img class="ma-ph" src="assets/s20_6_c8cc6c21af.jpg" alt="">
-            <img class="ma-ph" src="assets/s20_7_5c183568a5.jpg" alt="">
             <img class="ma-ph" src="assets/s20_8_f3f31cf18d.jpg" alt="">
             <img class="ma-ph" src="assets/s20_9_3237c2fe57.jpg" alt="">
             <img class="ma-ph" src="assets/s20_10_3fc74a7023.jpg" alt="">
@@ -1554,7 +1557,7 @@
 <section class="slide" data-src="s51" data-frag="s51_課表_東門小一班">
 <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
 <div class="slide-frame">
-<div class="mb-tthead"><div class="ana-title">【東門小一班】課表</div><span class="mb-full-badge"><svg class="mb-ico" viewBox="0 0 24 24" role="img" aria-label="滿"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="9" r="2" fill="currentColor"/><circle cx="12" cy="9" r="2" fill="currentColor"/><circle cx="16.5" cy="9" r="2" fill="currentColor"/><circle cx="7.5" cy="15" r="2" fill="currentColor"/><circle cx="12" cy="15" r="2" fill="currentColor"/><circle cx="16.5" cy="15" r="2" fill="currentColor"/></svg>班</span><div class="mb-note"><svg class="mb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 14.3 9.7 22.5 12 14.3 14.3 12 22.5 9.7 14.3 1.5 12 9.7 9.7Z" fill="currentColor"/></svg>依年級獨立分班，不混齡</div></div>
+<div class="mb-tthead"><div class="ana-title">【東門小一班】課表</div><span class="mb-full-badge">滿班</span><div class="mb-note"><svg class="mb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 14.3 9.7 22.5 12 14.3 14.3 12 22.5 9.7 14.3 1.5 12 9.7 9.7Z" fill="currentColor"/></svg>依年級獨立分班，不混齡</div></div>
 <table class="mb-tt"><colgroup><col class="mb-tt__time"><col><col><col><col><col><col></colgroup><thead><tr><th>時間</th><th>週一</th><th>週二</th><th>週三</th><th>週四</th><th>週五</th><th class="mb-tt__month">週五<br>【每月一次】</th></tr></thead><tbody><tr class="mb-r-s"><th>12:30-13:00</th><td>接送時間</td><td rowspan="4" class="mb-tt__allday">低年級全天</td><td colspan="4">接送時間</td></tr><tr class="mb-r-s"><th>13:00-13:20</th><td>休息時間</td><td colspan="4">休息時間</td></tr><tr class="mb-r-l"><th>13:20-14:40</th><td class="mb-k mb-k--sci">雙語科學</td><td class="mb-k mb-k--eng">英文閱讀</td><td class="mb-k mb-k--emo">情感教育</td><td class="mb-k mb-k--pbl">專題 PBL</td><td rowspan="3" class="mb-k mb-k--trip">戶外教學</td></tr><tr class="mb-r-l"><th>14:50-16:10</th><td class="mb-k mb-k--ars">藝數創造</td><td class="mb-k mb-k--num">數感思考</td><td class="mb-k mb-k--art">美感培養</td><td class="mb-k mb-k--play">戶外遊戲</td></tr><tr class="mb-r-s"><th>16:10-16:30</th><td colspan="5">點心時間</td></tr><tr class="mb-r-s"><th>16:30-17:30</th><td colspan="6">作業時間</td></tr><tr class="mb-r-s"><th>17:30-18:00</th><td colspan="6">等待接回</td></tr></tbody></table>
 </div>
 
@@ -1646,6 +1649,23 @@
           <div class="mc-act__stack"><img class="mc-photo" src="assets/s58_7_c727011b2b.jpg" alt="" style="width:calc(19.33*var(--u));height:auto"><img class="mc-photo" src="assets/s58_8_cd05e2a590.jpg" alt="" style="width:calc(19.33*var(--u));height:auto"></div>
           <img class="mc-photo" src="assets/s58_6_5c55ade60a.jpg" alt="" style="height:calc(29.8*var(--u));width:auto">
         </div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+<!-- s58n_聖誕花圈.html -->
+<section class="slide" data-src="s58n" data-frag="s58n_聖誕花圈">
+  <div class="brand-footer"><svg class="brand-logo" role="img" aria-label="美數學院"><use href="#ana-logo"/></svg></div>
+  <div class="slide-frame">
+    <div class="ana-title">各項親子活動</div>
+    <div class="mc-body mc-xmas">
+      <div class="mc-act__label"><svg class="mc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l1 2.1 2.3.3-1.7 1.6.4 2.3L12 7.4 10 8.5l.4-2.3-1.7-1.6 2.3-.3z" fill="#F2B632"/><path d="M12 7.8 6.2 14h2.6L5 18.8h14L15.2 14h2.6z" fill="var(--ana-green)"/><rect x="10.6" y="18.8" width="2.8" height="3" rx=".5" fill="#9A7B4F"/><circle cx="10" cy="13.4" r="1" fill="var(--ana-pink)"/><circle cx="14.2" cy="16.2" r="1" fill="var(--ana-pink)"/><circle cx="9.2" cy="17.2" r=".9" fill="#fff"/></svg><span>聖誕花圈DIY</span></div>
+      <div class="mc-xmas__row">
+        <img class="mc-photo" src="assets/new/s58n_wreath_1.jpg" alt="孩子拿著自己做的聖誕花圈">
+        <img class="mc-photo" src="assets/new/s58n_wreath_2.jpg" alt="家長與兩個孩子拿著聖誕花圈合照">
+        <img class="mc-photo" src="assets/new/s58n_wreath_3.jpg" alt="家長與孩子拿著聖誕花圈比 YA">
+        <img class="mc-photo" src="assets/new/s58n_wreath_4.jpg" alt="家長與兩個孩子各拿一個聖誕花圈">
       </div>
     </div>
   </div>
